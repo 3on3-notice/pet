@@ -116,10 +116,10 @@ window.NOTICE = {
             ["능력", "개편 전에 가지고 있던 능력이 고유 능력 1개로 남으며, 서브 능력은 없습니다. 그래서 새로 얻는 같은 펫과 고유 능력이 다를 수 있습니다."],
             ["우편함 · 패키지 속 기존 펫", "받을 때 위와 같은 방식으로 바뀌어 지급됩니다."] ] } ] },
 
-      { id: "events", nav: "한정 이벤트", title: "지금 어떤 이벤트가 진행 중인가요?", q: "10/28 업데이트와 함께 진행 중인 한정 이벤트를 모았습니다. 기간과 보상을 확인하고 참여해보세요!",
+      { id: "events", nav: "한정 이벤트", title: "10/28 업데이트 한정 이벤트", q: "10/28 업데이트와 함께 진행했던 한정 이벤트입니다. 두 이벤트 모두 종료되었습니다.",
         blocks: [
           {"type": "event", "key": "pet_box", "label": "두근두근 플래티넘 펫 박스", "img": "img/events/pet_box_kr.jpg", "period": "10월 28일 - 11월 11일 16:59 KST", "start": "2026-10-28T11:00:00Z", "deadline": "2026-11-11T07:59:00Z", "text": "26종의 플래티넘 펫 중 하나를 확정으로 획득하실 수 있습니다!<br>파격적인 가격으로 나만의 플래티넘 펫을 만나보세요!<br>누적 구매 보상도 놓치지 마세요!", "table": {"head": ["구매 개수", "보상", "수량"], "rows": [["2", "골드 펫 뽑기 티켓", "10"], ["4", "골드 펫 뽑기 티켓", "40"], ["6", "플래티넘 확정 펫 켄넬", "1"], ["8", "플래티넘 확정 펫 켄넬", "1"], ["10", "플래티넘 확정 펫 켄넬", "1"], ["12", "인기 플래티넘 펫 선택 상자", "1"]]}, "items": ["화이트 로봇청소기 10%", "캔디 피냐타 10%", "캐로봇 10%", "수비 코치 모노클 10%", "슈팅 코치 모노클 10%"], "note": "확률형 아이템입니다. 위 5종은 각 10%, 그 밖의 플래티넘 펫 21종은 각 2.38% 확률로 나옵니다."},
-          {"type": "event", "key": "shopping_spree", "label": "쇼핑 스프리! 이벤트", "img": "img/events/shopping_spree_kr.jpg", "period": "10월 28일 - 11월 4일 16:59 KST", "start": "2026-10-28T11:00:00Z", "deadline": "2026-11-04T07:59:00Z", "text": "이벤트 기간 동안 두근두근 플래티넘 펫 박스·펫 입양·펫 조합에 700P 이상 소비하면, 플래티넘 확정 펫 켄넬을 획득하실 수 있습니다!<br>지금 바로 참여해보세요!", "table": {"head": ["소비 포인트", "보상"], "rows": [["700P 이상", "플래티넘 확정 펫 켄넬 x1"]]}, "note": "보상은 11/4 점검 중 지급됩니다."} ] },
+          {"type": "event", "key": "shopping_spree", "label": "쇼핑 스프리! 이벤트", "img": "img/events/shopping_spree_kr.jpg", "period": "10월 28일 - 11월 4일 16:59 KST", "start": "2026-10-28T11:00:00Z", "deadline": "2026-11-04T07:59:00Z", "text": "이벤트 기간 동안 두근두근 플래티넘 펫 박스·펫 입양·펫 조합에 700P 이상 소비하면, 플래티넘 확정 펫 켄넬을 획득하실 수 있습니다!", "table": {"head": ["소비 포인트", "보상"], "rows": [["700P 이상", "플래티넘 확정 펫 켄넬 x1"]]}, "note": "보상은 11/4 점검 중 지급됩니다."} ] },
 
       { id: "faq", nav: "자주 묻는 질문", title: "자주 묻는 질문", q: "문의가 많은 내용을 모았습니다.",
         blocks: [
@@ -251,10 +251,10 @@ window.NOTICE = {
             ["Abilities", "The ability the pet had before the renewal remains as its 1 Unique Ability, with no Sub Abilities. This means its Unique Ability may differ from the same pet obtained newly."],
             ["Old Pets in Mail · Packages", "Converted the same way when you claim them."] ] } ] },
 
-      { id: "events", nav: "Limited Events", title: "What events are on now?", q: "Limited-time events running with the Oct. 28th update. Check the period and rewards, and join before they end!",
+      { id: "events", nav: "Limited Events", title: "Oct. 28th Update Limited Events", q: "Limited-time events that ran with the Oct. 28th update. Both events have ended.",
         blocks: [
           {"type": "event", "key": "pet_box", "label": "Platinum Pet Surprise Box", "img": "img/events/pet_box_en.jpg", "period": "Oct. 28th - Nov. 10th 23:59 PST", "start": "2026-10-28T11:00:00Z", "deadline": "2026-11-11T07:59:00Z", "text": "Get 1 of 26 Platinum Pets guaranteed!<br>Meet your own Platinum Pet at an amazing price!<br>Don't miss out on the cumulative purchase rewards too!", "table": {"head": ["Purchases", "Reward", "Quantity"], "rows": [["2", "Gold Pet Adoption Ticket", "10"], ["4", "Gold Pet Adoption Ticket", "40"], ["6", "Guaranteed Platinum Pet Kennel", "1"], ["8", "Guaranteed Platinum Pet Kennel", "1"], ["10", "Guaranteed Platinum Pet Kennel", "1"], ["12", "Top Platinum Pet Selectable Box", "1"]]}, "items": ["White Cleaner Bot 10%", "Candy Pinata 10%", "CarroBot 10%", "Defense Monocle 10%", "Shooting Monocle 10%"], "note": "Includes probability-based items. The 5 Pets above have a 10% chance each, and the other 21 Platinum Pets have a 2.38% chance each."},
-          {"type": "event", "key": "shopping_spree", "label": "Shopping Spree! Event", "img": "img/events/shopping_spree_en.jpg", "period": "Oct. 28th - Nov. 3rd 23:59 PST", "start": "2026-10-28T11:00:00Z", "deadline": "2026-11-04T07:59:00Z", "text": "Spend 700P or more on the Platinum Pet Surprise Box, Pet Adoption or Pet Combination during the event period and earn a Guaranteed Platinum Pet Kennel!<br>Join now and don't miss out!", "table": {"head": ["Points Spent", "Reward"], "rows": [["700P or more", "Guaranteed Platinum Pet Kennel x1"]]}, "note": "Rewards will be given during the Nov. 4th maintenance."} ] },
+          {"type": "event", "key": "shopping_spree", "label": "Shopping Spree! Event", "img": "img/events/shopping_spree_en.jpg", "period": "Oct. 28th - Nov. 3rd 23:59 PST", "start": "2026-10-28T11:00:00Z", "deadline": "2026-11-04T07:59:00Z", "text": "Spend 700P or more on the Platinum Pet Surprise Box, Pet Adoption or Pet Combination during the event period and earn a Guaranteed Platinum Pet Kennel!", "table": {"head": ["Points Spent", "Reward"], "rows": [["700P or more", "Guaranteed Platinum Pet Kennel x1"]]}, "note": "Rewards will be given during the Nov. 4th maintenance."} ] },
 
       { id: "faq", nav: "FAQ", title: "FAQ", q: "Answers to frequently asked questions.",
         blocks: [
@@ -386,10 +386,10 @@ window.NOTICE = {
             ["能力", "リニューアル前に持っていた能力が固有能力1つとして残り、サブ能力はありません。そのため、新しく入手した同じペットとは固有能力が異なる場合があります。"],
             ["メールボックス・パッケージ内の以前のペット", "受け取り時に同じ方法で変換されて付与されます。"] ] } ] },
 
-      { id: "events", nav: "期間限定イベント", title: "今どんなイベントが開催中ですか？", q: "10/28アップデートとともに開催中の期間限定イベントをまとめました。期間と報酬を確認して、ぜひ参加してください！",
+      { id: "events", nav: "期間限定イベント", title: "10/28アップデートの期間限定イベント", q: "10/28アップデートとともに開催された期間限定イベントです。どちらのイベントも終了しました。",
         blocks: [
           {"type": "event", "key": "pet_box", "label": "ドキドキプラチナペットボックス", "img": "img/events/pet_box_jp.jpg", "period": "10月28日 - 11月11日 16:59 JST", "start": "2026-10-28T11:00:00Z", "deadline": "2026-11-11T07:59:00Z", "text": "26種のプラチナペットから1体を確定でゲット！<br>破格の価格で自分だけのプラチナペットに出会おう！<br>累計購入報酬もお見逃しなく！", "table": {"head": ["購入数", "報酬", "数量"], "rows": [["2", "ゴールドペット養子縁組チケット", "10"], ["4", "ゴールドペット養子縁組チケット", "40"], ["6", "プラチナ確定ペットケンネル", "1"], ["8", "プラチナ確定ペットケンネル", "1"], ["10", "プラチナ確定ペットケンネル", "1"], ["12", "人気プラチナペット選択ボックス", "1"]]}, "items": ["ホワイトロボット掃除機 10%", "キャンディピニャータ 10%", "CarroBot 10%", "Defense Monocle 10%", "Shooting Monocle 10%"], "note": "確率型アイテムを含みます。上記5種はそれぞれ10%、その他のプラチナペット21種はそれぞれ2.38%の確率で登場します。"},
-          {"type": "event", "key": "shopping_spree", "label": "ショッピングスプリー！イベント", "img": "img/events/shopping_spree_jp.jpg", "period": "10月28日 - 11月4日 16:59 JST", "start": "2026-10-28T11:00:00Z", "deadline": "2026-11-04T07:59:00Z", "text": "ドキドキプラチナペットボックス・ペット養子縁組・ペット合成で700P以上消費すると、プラチナ確定ペットケンネルをゲット！<br>今すぐ参加しよう！", "table": {"head": ["消費ポイント", "報酬"], "rows": [["700P以上", "プラチナ確定ペットケンネル x1"]]}, "note": "報酬は11/4のメンテナンス中に配布されます。"} ] },
+          {"type": "event", "key": "shopping_spree", "label": "ショッピングスプリー！イベント", "img": "img/events/shopping_spree_jp.jpg", "period": "10月28日 - 11月4日 16:59 JST", "start": "2026-10-28T11:00:00Z", "deadline": "2026-11-04T07:59:00Z", "text": "ドキドキプラチナペットボックス・ペット養子縁組・ペット合成で700P以上消費すると、プラチナ確定ペットケンネルをゲット！", "table": {"head": ["消費ポイント", "報酬"], "rows": [["700P以上", "プラチナ確定ペットケンネル x1"]]}, "note": "報酬は11/4のメンテナンス中に配布されます。"} ] },
 
       { id: "faq", nav: "よくある質問", title: "よくある質問", q: "お問い合わせの多い内容をまとめました。",
         blocks: [
