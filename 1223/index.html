@@ -209,6 +209,27 @@ a.mi::after{content:"";position:absolute;right:17px;top:50%;width:7px;height:7px
 .t tbody th{text-align:left;font-weight:600;white-space:nowrap}
 .t td{color:var(--t2)}
 /* 최대 레벨 수치 강조 */
+/* ── 서브 능력 강조 칸(boost) — 숫자는 pets.js SUBUP 에서 가져온다 ── */
+.bst{background:#191F28;color:#fff;border-radius:16px;padding:30px 30px 26px}
+.bst-k{display:inline-block;background:#FF6B1A;color:#191F28;font-size:13px;font-weight:800;border-radius:5px;padding:4px 10px}
+.bst h3{font-size:34px;font-weight:900;line-height:1.25;letter-spacing:-.02em;margin:12px 0 6px;color:#fff}
+.bst h3 em{font-style:normal;color:#FF9A5C}
+.bst>p{font-size:15.5px;line-height:1.6;color:#D5DAE0}
+.bst-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 18px}
+.bst-g li{background:#262E39;border-radius:12px;padding:16px 16px 18px;display:flex;flex-direction:column}
+.bst-h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-height:42px}
+.bst-h b{text-wrap:balance;font-size:15px;font-weight:700;line-height:1.4;color:#fff}
+.bst-h i{flex:none;font-style:normal;font-size:13px;font-weight:900;color:#191F28;background:#FFB37F;border-radius:5px;padding:2px 7px;white-space:nowrap}
+.bst-v{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;margin:auto 0 12px;padding-top:8px;white-space:nowrap}
+.bst-v s{text-decoration:none;font-size:17px;font-weight:600;color:#B0B8C1}
+.bst-v strong{font-size:36px;font-weight:900;line-height:1.15;letter-spacing:-.02em;color:#FF9A5C}
+.bst-b{height:7px;border-radius:4px;background:#FF6B1A;overflow:hidden;position:relative}
+.bst-b u{position:absolute;left:0;top:0;bottom:0;background:#8B95A1;border-right:2px solid #262E39}
+.bst-f{display:flex;align-items:center;justify-content:space-between;gap:14px 20px}
+.bst-f p{font-size:14px;line-height:1.6;color:#D5DAE0}.bst-f p b{color:#fff}
+.bst-f a{flex:none;background:#fff;color:#191F28;font-size:15px;font-weight:800;text-decoration:none;border-radius:9px;padding:12px 18px}
+@media(max-width:900px){.bst-g{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.bst{padding:22px 16px 18px}.bst h3{font-size:26px}.bst-g{gap:8px}.bst-g li{padding:13px 12px 14px}.bst-h{min-height:62px;flex-direction:column-reverse;justify-content:flex-end;gap:5px}.bst-v{flex-direction:column;gap:0}.bst-v s{font-size:14px}.bst-v strong{font-size:29px}.bst-f{flex-direction:column;align-items:stretch}.bst-f a{text-align:center}}
 .mx{display:flex;align-items:center;gap:9px;margin:7px 0 3px}
 .mx small{font-size:12.5px;font-weight:800;color:#fff;background:#C2410C;border-radius:4px;padding:3px 8px;white-space:nowrap}
 .mx strong{font-size:27px;font-weight:900;line-height:1.15;letter-spacing:-.02em;color:#C2410C;white-space:nowrap}
@@ -655,13 +676,14 @@ window.NOTICE = {
     chapters: [
       { id: "overview", nav: "12/23 변경 사항", title: "12/23 업데이트로 이렇게 바뀌었습니다", q: "서브 능력이 더 강해지고, 펫 뽑기에서도 플래티넘 펫을 획득할 수 있습니다.",
         blocks: [
+          {"type": "boost", "tag": "서브 능력 상향", "title": "플래티넘 펫 2차 강화, <em>최대 2배</em>", "text": "업데이트 전 → 후 수치입니다. 같은 서브 능력이 두 번(<span style='white-space:nowrap'>Lv.12 · 15</span>) 강화되었을 때 기준입니다.", "times": "{n}배", "foot": "골드 펫과 플래티넘 펫의 <b>1차 강화 수치도 함께 상향</b>되었습니다.<br><b>이미 강화한 펫에도 자동으로 적용</b>됩니다.", "btn": "모든 능력 수치 보기", "items": [["3점 슛 성공률", "3점 슛 성공률"], ["중거리 슛 성공률", "중거리 슛 성공률"], ["스틸 성공률", "스틸 성공률"], ["일반 이동 속도", "일반 이동 속도"]]},
           {"type": "keys", "items": [["서브 능력 강화 수치 상향", "골드는 1차, 플래티넘은 1 · 2차 강화 수치 상승"], ["펫 뽑기에서 플래티넘 획득", "5% 확률로 플래티넘 펫 등장"], ["골드 펫 확률 2배", "펫 뽑기 골드 확률 5% → 10%"], ["신규 플래티넘 펫 2종", "스네이키 · 스니키 추가"], ["이미 강화한 펫에도 적용", "따로 할 일 없이 새 수치로 적용"]]},
           {"type": "compare", "label": "변경 전과 후 한눈에 보기", "head": ["구분", "변경 전", "변경 후"], "rows": [["골드 펫 1차 강화<br>(3점 슛 성공률 예시)", "4%", "6%", "up"], ["플래티넘 펫 1차 강화<br>(3점 슛 성공률 예시)", "4%", "6%", "up"], ["플래티넘 펫 2차 강화<br>(3점 슛 성공률 예시)", "6%", "12%", "up"], ["펫 뽑기 플래티넘 확률", "0%", "5%", "up"], ["펫 뽑기 골드 확률", "5%", "10%", "up"], ["펫 뽑기 브론즈 확률", "70%", "60%", "change"], ["플래티넘 펫 종류", "26종", "28종 (신규 2종 추가)", "up"], ["서브 능력이 처음 등장할 때의 수치<br>(3점 슛 성공률 예시)", "2%", "2%", "keep"]], "note": "모든 서브 능력의 수치는 '서브 능력 상향'에서, 등급별 확률은 '펫 뽑기 확률'에서 확인할 수 있습니다."} ] },
 
       { id: "subup", nav: "서브 능력 상향", title: "서브 능력, 얼마나 강해졌나요?", q: "서브 능력이 강화될 때 오르는 수치가 상향되었습니다. 등급을 눌러 능력별 수치를 확인하세요.",
         blocks: [
-          {"type": "facts", "items": [["골드 펫", "1차 강화(Lv.9) 수치가 상향되었습니다."], ["플래티넘 펫", "1차 강화와 2차 강화(Lv.12 · 15) 수치가 모두 상향되었습니다."], ["실버 펫", "강화가 없어 변경되지 않습니다."], ["처음 등장 수치", "서브 능력이 처음 등장할 때의 수치는 그대로입니다."], ["이미 강화한 펫", "이미 강화된 서브 능력에도 변경된 수치가 적용됩니다."]]},
-          {"type": "subup", "label": "서브 능력 강화 수치 (변경 전 → 변경 후)", "text": "표의 수치는 강화가 적용된 뒤의 최종 수치입니다.", "head": {"name": "서브 능력", "init": "등장", "up1": "1차 강화", "up2": "2차 강화", "before": "변경 전", "after": "변경 후"}, "note": "2차 강화는 같은 서브 능력에 강화가 두 번 적용되었을 때의 수치입니다. 두 번의 강화가 서로 다른 서브 능력에 적용되면 각각 1차 강화 수치가 됩니다."} ] },
+          {"type": "subup", "label": "서브 능력 강화 수치 (변경 전 → 변경 후)", "text": "표의 수치는 강화가 적용된 뒤의 최종 수치입니다.", "head": {"name": "서브 능력", "init": "등장", "up1": "1차 강화", "up2": "2차 강화", "before": "변경 전", "after": "변경 후"}, "note": "2차 강화는 같은 서브 능력에 강화가 두 번 적용되었을 때의 수치입니다. 두 번의 강화가 서로 다른 서브 능력에 적용되면 각각 1차 강화 수치가 됩니다."},
+          {"type": "facts", "items": [["골드 펫", "1차 강화(Lv.9) 수치가 상향되었습니다."], ["플래티넘 펫", "1차 강화와 2차 강화(Lv.12 · 15) 수치가 모두 상향되었습니다."], ["실버 펫", "강화가 없어 변경되지 않습니다."], ["처음 등장 수치", "서브 능력이 처음 등장할 때의 수치는 그대로입니다."], ["이미 강화한 펫", "이미 강화된 서브 능력에도 변경된 수치가 적용됩니다."]]} ] },
 
       { id: "rates", nav: "펫 뽑기 확률", title: "펫 뽑기 확률이 어떻게 바뀌었나요?", q: "이제 펫 뽑기(펫 입양)에서 플래티넘 펫을 획득할 수 있습니다.",
         blocks: [
@@ -695,13 +717,14 @@ window.NOTICE = {
     chapters: [
       { id: "overview", nav: "Dec. 23rd Changes", title: "What Changed in the Dec. 23rd Update", q: "Sub Abilities are stronger, and Platinum pets can now be obtained from Adoption.",
         blocks: [
+          {"type": "boost", "tag": "Sub Ability Boost", "title": "Platinum Pet 2nd Upgrade: <em>Up to 2x</em>", "text": "Values before → after the update, when the same Sub Ability is upgraded twice (<span style='white-space:nowrap'>Lv.12 · 15</span>).", "times": "{n}x", "foot": "<b>1st upgrade values are also higher</b> for Gold and Platinum pets.<br><b>Pets you have already upgraded get the new values automatically.</b>", "btn": "See All Values", "items": [["3점 슛 성공률", "3 Point Shot Success Rate"], ["중거리 슛 성공률", "Mid Range Shot Success Rate"], ["스틸 성공률", "Steal Success Rate"], ["일반 이동 속도", "Normal Moving Speed"]]},
           {"type": "keys", "items": [["Stronger Sub Ability Upgrades", "Gold: 1st upgrade, Platinum: 1st and 2nd upgrades"], ["Platinum Pets from Adoption", "Platinum pets appear at a 5% rate"], ["Double the Gold Rate", "Gold rate in Adoption: 5% → 10%"], ["2 New Platinum Pets", "Snakey and Sneaky added"], ["Applies to Upgraded Pets Too", "New values apply automatically"]]},
           {"type": "compare", "label": "Before and After at a Glance", "head": ["Category", "Before", "After"], "rows": [["Gold pets, 1st upgrade<br>(e.g. 3 Point Shot Success Rate)", "4%", "6%", "up"], ["Platinum pets, 1st upgrade<br>(e.g. 3 Point Shot Success Rate)", "4%", "6%", "up"], ["Platinum pets, 2nd upgrade<br>(e.g. 3 Point Shot Success Rate)", "6%", "12%", "up"], ["Platinum rate in Adoption", "0%", "5%", "up"], ["Gold rate in Adoption", "5%", "10%", "up"], ["Bronze rate in Adoption", "70%", "60%", "change"], ["Platinum pet types", "26 types", "28 types (2 new)", "up"], ["Initial Sub Ability value<br>(e.g. 3 Point Shot Success Rate)", "2%", "2%", "keep"]], "note": "See Sub Ability Boost for all Sub Ability values, and Adoption Rates for the rates by grade."} ] },
 
       { id: "subup", nav: "Sub Ability Boost", title: "How much stronger are Sub Abilities?", q: "The values gained when a Sub Ability is upgraded have been increased. Select a grade to see the values for each ability.",
         blocks: [
-          {"type": "facts", "items": [["Gold Pets", "The 1st upgrade (Lv.9) value has been increased."], ["Platinum Pets", "Both the 1st and 2nd upgrade (Lv.12 · 15) values have been increased."], ["Silver Pets", "No change, as Silver pets have no upgrades."], ["Initial Value", "The value when a Sub Ability first appears stays the same."], ["Already Upgraded Pets", "The new values also apply to Sub Abilities you have already upgraded."]]},
-          {"type": "subup", "label": "Sub Ability Upgrade Values (Before → After)", "text": "The values shown are the final values after the upgrade is applied.", "head": {"name": "Sub Ability", "init": "Initial", "up1": "1st Upgrade", "up2": "2nd Upgrade", "before": "Before", "after": "After"}, "note": "The 2nd upgrade value applies when the same Sub Ability is upgraded twice. If the 2 upgrades go to different Sub Abilities, each one gets the 1st upgrade value."} ] },
+          {"type": "subup", "label": "Sub Ability Upgrade Values (Before → After)", "text": "The values shown are the final values after the upgrade is applied.", "head": {"name": "Sub Ability", "init": "Initial", "up1": "1st Upgrade", "up2": "2nd Upgrade", "before": "Before", "after": "After"}, "note": "The 2nd upgrade value applies when the same Sub Ability is upgraded twice. If the 2 upgrades go to different Sub Abilities, each one gets the 1st upgrade value."},
+          {"type": "facts", "items": [["Gold Pets", "The 1st upgrade (Lv.9) value has been increased."], ["Platinum Pets", "Both the 1st and 2nd upgrade (Lv.12 · 15) values have been increased."], ["Silver Pets", "No change, as Silver pets have no upgrades."], ["Initial Value", "The value when a Sub Ability first appears stays the same."], ["Already Upgraded Pets", "The new values also apply to Sub Abilities you have already upgraded."]]} ] },
 
       { id: "rates", nav: "Adoption Rates", title: "How have the Adoption rates changed?", q: "Platinum pets can now be obtained from Adoption.",
         blocks: [
@@ -735,13 +758,14 @@ window.NOTICE = {
     chapters: [
       { id: "overview", nav: "12/23の変更点", title: "12/23アップデートの変更点", q: "サブ能力がさらに強くなり、ペットガチャでもプラチナペットを獲得できるようになりました。",
         blocks: [
+          {"type": "boost", "tag": "サブ能力を上方修正", "title": "プラチナペットの2回目の強化が<em>最大2倍</em>", "text": "アップデート前 → 後の数値です。同じサブ能力が2回（<span style='white-space:nowrap'>Lv.12・15</span>）強化された場合の数値です。", "times": "{n}倍", "foot": "ゴールドとプラチナの<b>1回目の強化数値も上昇</b>しました。<br><b>強化済みのペットにも自動で適用</b>されます。", "btn": "すべての数値を見る", "items": [["3점 슛 성공률", "3点シュートの成功率上昇"], ["중거리 슛 성공률", "ミドルシュートの成功率"], ["스틸 성공률", "スティールの成功率"], ["일반 이동 속도", "一般の移動速度"]]},
           {"type": "keys", "items": [["サブ能力強化の数値を上方修正", "ゴールドは1回目、プラチナは1・2回目の強化数値が上昇"], ["ペットガチャでプラチナ<span style='white-space:nowrap'>獲得</span>", "5%の確率でプラチナペットが<span style='white-space:nowrap'>登場</span>"], ["ゴールドの確率が2倍", "ペットガチャのゴールド確率 5% → 10%"], ["新規プラチナペット2種", "スネイキー・スニーキーを追加"], ["強化済みのペットにも適用", "特別な操作なしで新しい数値を適用"]]},
           {"type": "compare", "label": "変更前と変更後の比較", "head": ["区分", "変更前", "変更後"], "rows": [["ゴールドペット 1回目の強化<br>（例：3点シュートの成功率上昇）", "4%", "6%", "up"], ["プラチナペット 1回目の強化<br>（例：3点シュートの成功率上昇）", "4%", "6%", "up"], ["プラチナペット 2回目の強化<br>（例：3点シュートの成功率上昇）", "6%", "12%", "up"], ["ペットガチャのプラチナ確率", "0%", "5%", "up"], ["ペットガチャのゴールド確率", "5%", "10%", "up"], ["ペットガチャのブロンズ確率", "70%", "60%", "change"], ["プラチナペットの種類", "26種", "28種（新規2種を追加）", "up"], ["サブ能力の初期数値<br>（例：3点シュートの成功率上昇）", "2%", "2%", "keep"]], "note": "すべてのサブ能力の数値は「サブ能力の強化」、等級別の確率は「ペットガチャ確率」でご確認いただけます。"} ] },
 
       { id: "subup", nav: "サブ能力の強化", title: "サブ能力はどれくらい強くなりましたか？", q: "サブ能力が強化されたときに上がる数値を上方修正しました。等級を選ぶと、能力ごとの数値を確認できます。",
         blocks: [
-          {"type": "facts", "items": [["ゴールドペット", "1回目の強化（Lv.9）の数値が上がりました。"], ["プラチナペット", "1回目と2回目の強化（Lv.12・15）の数値がどちらも上がりました。"], ["シルバーペット", "強化がないため、変更はありません。"], ["初期数値", "サブ能力が最初に登場するときの数値はそのままです。"], ["強化済みのペット", "すでに強化されたサブ能力にも、変更後の数値が適用されます。"]]},
-          {"type": "subup", "label": "サブ能力強化の数値（変更前 → 変更後）", "text": "表の数値は、強化が適用された後の最終的な数値です。", "head": {"name": "サブ能力", "init": "初期", "up1": "1回目の強化", "up2": "2回目の強化", "before": "変更前", "after": "変更後"}, "note": "2回目の強化は、同じサブ能力が2回強化されたときの数値です。2回の強化が別々のサブ能力に適用された場合は、それぞれ1回目の強化の数値になります。"} ] },
+          {"type": "subup", "label": "サブ能力強化の数値（変更前 → 変更後）", "text": "表の数値は、強化が適用された後の最終的な数値です。", "head": {"name": "サブ能力", "init": "初期", "up1": "1回目の強化", "up2": "2回目の強化", "before": "変更前", "after": "変更後"}, "note": "2回目の強化は、同じサブ能力が2回強化されたときの数値です。2回の強化が別々のサブ能力に適用された場合は、それぞれ1回目の強化の数値になります。"},
+          {"type": "facts", "items": [["ゴールドペット", "1回目の強化（Lv.9）の数値が上がりました。"], ["プラチナペット", "1回目と2回目の強化（Lv.12・15）の数値がどちらも上がりました。"], ["シルバーペット", "強化がないため、変更はありません。"], ["初期数値", "サブ能力が最初に登場するときの数値はそのままです。"], ["強化済みのペット", "すでに強化されたサブ能力にも、変更後の数値が適用されます。"]]} ] },
 
       { id: "rates", nav: "ペットガチャ確率", title: "ペットガチャの確率はどう変わりましたか？", q: "ペットガチャ（ペット養子縁組）でプラチナペットを獲得できるようになりました。",
         blocks: [
@@ -1262,6 +1286,15 @@ const R = {
     return box(b, `${descHTML(b.text)}<div class="sbu"><div class="sbu-g" role="group" aria-label="${esc(u.gradeL)}">${gs.map(k =>
       `<button type="button" data-sbu="${k}" class="${k === g ? "on" : ""}" aria-pressed="${k === g}" style="${gVars(k)}"><i class="gdot"></i>${esc(u.grade[k])}</button>`).join("")}</div>${gs.map(k =>
       `<div class="sbu-p" data-g="${k}"${k === g ? "" : " hidden"}>${subupHTML(D[k], h)}</div>`).join("")}</div>${noteHTML(b.note)}`);
+  },
+  // 서브 능력 강조 칸 — items 는 SUBUP.P 의 한국어 이름. 2차 강화 전·후를 표에서 읽는다
+  boost: b => {
+    const rows = ((window.SUBUP || {}).P || []);
+    return `<div class="blk bst"><span class="bst-k">${b.tag}</span><h3>${b.title}</h3><p>${b.text}</p><ul class="bst-g">${(b.items || []).map(k => {
+      const r = rows.find(x => x[0] === k[0]); if (!r) return "";
+      const x = parseFloat(r[4]), y = parseFloat(r[5]), n = Math.floor(y / x * 10 + 1e-6) / 10;
+      return `<li><div class="bst-h"><b>${k[1]}</b><i>${b.times.replace("{n}", n)}</i></div><div class="bst-v"><s>${r[4]} →</s><strong>${r[5]}</strong></div><div class="bst-b"><u style="width:${x / y * 100}%"></u></div></li>`;
+    }).join("")}</ul><div class="bst-f"><p>${b.foot}</p><a href="#subup">${b.btn}</a></div></div>`;
   },
   facts: b => { const nums = pinNums(b.marks);
     // 번호는 항목 이름 뒤에 작게('화면 구성 ①') — 항목 이름은 모두 같은 위치에서 시작
