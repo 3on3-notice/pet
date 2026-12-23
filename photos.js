@@ -14,6 +14,9 @@ window.PHOTOS = {
   adopt: { src: "img/adopt.jpg",
     label: {"kr": "펫 입양", "en": "Adopt Pet", "jp": "ペット養子縁組"},
     cap: {"kr": "펫 입양: 코인 1회·10회, 포인트 10회(50% 할인)로 입양합니다.", "en": "ADOPT PET: Adopt with Coins (1 or 10 times) or Points (10 times, 50% off).", "jp": "ペット養子縁組：コイン1回・10回、ポイント10回（50%割引）で養子縁組します。"} },
+  adopt_1223: { src: "img/adopt.jpg",
+    label: {"kr": "펫 입양", "en": "Adopt Pet", "jp": "ペット養子縁組"},
+    cap: {"kr": "펫 입양: 코인 1회·10회, 포인트 10회(50% 할인)로 입양합니다. 화면 속 확률은 12/23 업데이트 전 수치이며, 지금 확률은 이 칸의 막대에서 확인할 수 있습니다.", "en": "ADOPT PET: Adopt with Coins (1 or 10 times) or Points (10 times, 50% off). The rates in this image are from before the Dec. 23rd update. See the bars in this section for the current rates.", "jp": "ペット養子縁組：コイン1回・10回、ポイント10回（50%割引）で養子縁組します。画像内の確率は12/23アップデート前の数値です。現在の確率はこの欄のグラフでご確認ください。"} },
   house: { src: "img/house.jpg", legacy: true,
     label: {"kr": "펫 하우스", "en": "Pet House", "jp": "ペットハウス"},
     cap: {"kr": "펫 하우스: 가진 펫 목록과 고른 펫의 능력·레벨을 봅니다.", "en": "PET HOUSE: See all your pets and the selected pet's abilities and level.", "jp": "ペットハウス：所持ペットの一覧と、選んだペットの能力・レベルを確認できます。"} },
@@ -43,9 +46,11 @@ window.PHOTOS = {
     cap: {"kr": "트레이닝 화면: 왼쪽에 레벨 · 고유 능력 · 서브 능력, 오른쪽에 재료로 쓸 펫 목록이 있습니다.", "en": "Training screen: Level, Unique Ability and Sub Abilities on the left, and the material pet list on the right.", "jp": "トレーニング画面：左側にレベル・固有能力・サブ能力、右側に素材にするペットの一覧があります。"} },
   subs: { src: "img/subs.jpg",
     label: {"kr": "서브 능력 등장", "en": "Available Sub Abilities", "jp": "登場サブ能力"},
-    cap: {"kr": "이 등급의 펫에 붙을 수 있는 서브 능력과 최대 값입니다.", "en": "Sub Abilities and max values that can appear on pets of this grade.", "jp": "この等級のペットに付く可能性のあるサブ能力と最大値です。"} },
+    cap: {"kr": "이 등급의 펫에 붙을 수 있는 서브 능력과 초기 수치입니다.", "en": "Sub Abilities and initial values that can appear on pets of this grade.", "jp": "この等級のペットに付く可能性のあるサブ能力と初期数値です。"} },
 };
 window.PET_ICONS = {
+  "스네이키": "img/pets/40110701.png",
+  "스니키": "img/pets/40110702.png",
   "빅맨 코치 모노클": "img/pets/40100601.png",
   "수비 코치 모노클": "img/pets/40100602.png",
   "슈팅 코치 모노클": "img/pets/40100603.png",

@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF6A1A'/%3E%3Cg fill='%23fff'%3E%3Cellipse cx='11' cy='11.5' rx='2.4' ry='3'/%3E%3Cellipse cx='21' cy='11.5' rx='2.4' ry='3'/%3E%3Cellipse cx='7.2' cy='17' rx='2.1' ry='2.6'/%3E%3Cellipse cx='24.8' cy='17' rx='2.1' ry='2.6'/%3E%3Cpath d='M16 15.5c-3.6 0-7 4.6-7 7.4 0 2 1.6 2.8 3.3 2.8 1.5 0 2.4-.8 3.7-.8s2.2.8 3.7.8c1.7 0 3.3-.8 3.3-2.8 0-2.8-3.4-7.4-7-7.4z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-/* 펫 가이드 화면. 구조·규칙은 화면_설계.md. 내용은 data.js / pets.js / photos.js 에서만 온다. */
+/* 펫 가이드 화면. 내용은 data.js(최신) · archive/<날짜>.js(지난 회차) / pets.js / photos.js 에서만 온다. 회차 목록은 updates.js. */
 :root{
   --bg:#F5F6F7;--card:#fff;--line:#E5E8EB;--line2:#F2F4F6;
   --t1:#191F28;--t2:#4E5968;--t3:#8B95A1;--t4:#B0B8C1;
@@ -17,6 +17,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--t1);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Yu Gothic UI",Meiryo,sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+html:lang(ja) :is(h2,h3,p,dt,dd,.note,.desc,.q){word-break:auto-phrase;text-wrap:pretty}
 html:lang(ko) body{word-break:keep-all}
 html:lang(ja) body{font-family:"Pretendard Variable",Pretendard,"Yu Gothic UI","Yu Gothic",Meiryo,"Hiragino Sans",-apple-system,"Malgun Gothic",sans-serif;line-break:strict}
 ul,ol{list-style:none}
@@ -53,8 +54,8 @@ summary::-webkit-details-marker{display:none}
 .gnb .in::after{right:0;background:linear-gradient(270deg,#fff 20%,rgba(255,255,255,0))}
 .gnb.more-l .in::before,.gnb.more-r .in::after{opacity:1}
 
-/* ── 본문 1단: 배너 → 확인된 이슈 → 단원 (오른쪽 칸 없음, 10/28 사용자 지시) ── */
-.layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"banner" "main";gap:16px;align-items:start;padding-top:20px;padding-bottom:56px}
+/* ── 본문 1단: 배너 → 확인된 이슈 → 단원 (오른쪽 칸 없음) ── */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"upnav" "banner" "pastmsg" "main";gap:16px;align-items:start;padding-top:20px;padding-bottom:56px}
 .banner{grid-area:banner}
 .side{grid-area:side}
 main{grid-area:main;min-width:0}
@@ -68,6 +69,32 @@ main{grid-area:main;min-width:0}
 .banner h1{font-size:30px;font-weight:800;letter-spacing:-.8px;line-height:1.25;margin:12px 0 8px}
 .banner p{font-size:15px;color:var(--t2);line-height:1.55}
 .banner .art{position:absolute;z-index:1;right:14px;bottom:-2px;height:214px;max-width:46%;object-fit:contain;object-position:right bottom}
+
+/* ── 회차 이동(이전/다음 업데이트) ── */
+.upnav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch}
+.upnav[hidden],.past-msg[hidden]{display:none}
+#upTop{grid-area:upnav}
+#upBot{margin-top:40px}
+#upTop,.banner{touch-action:pan-y pinch-zoom}   /* 옆으로 미는 손짓은 회차 이동에 쓴다 */
+.un{display:flex;align-items:center;gap:10px;min-width:0;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;text-decoration:none;transition:border-color .15s,background .15s}
+.un.newer{justify-content:flex-end;text-align:right}
+.un>span{min-width:0}
+.un small{display:block;font-size:12px;font-weight:600;color:var(--t3);line-height:1.4}
+.un b{display:block;font-size:14px;font-weight:700;line-height:1.35}
+.un svg{flex:none;width:18px;height:18px;color:var(--or)}
+a.un:hover{border-color:var(--or);background:var(--or-bg)}
+.un.off{background:none;border-style:dashed}
+.un.off small,.un.off b,.un.off svg{color:var(--t4)}
+.un-c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0 10px;text-align:center}
+.un-c b{font-size:13.5px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.un-d{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t3);line-height:1}
+.un-d i{width:7px;height:7px;border-radius:4px;background:#D1D6DB}
+.un-d i.on{width:18px;background:var(--or)}
+.past-msg{grid-area:pastmsg;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;background:var(--or-bg);border:1px solid #FFC9AB;border-radius:10px;padding:13px 18px;font-size:14.5px;line-height:1.55}
+.past-msg p{flex:1 1 260px;min-width:0}
+.past-msg p b{color:var(--or-d)}
+.past-msg a{flex:none;font-size:14px;font-weight:700;color:#fff;background:var(--or-d);border-radius:8px;padding:7px 14px;text-decoration:none}
+.past-msg a:hover{background:#CF4F0A}
 
 /* 확인된 이슈 상자 */
 .box{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -102,7 +129,7 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .desc{font-size:14.5px;color:var(--t2);margin-bottom:14px}
 .rt{font-size:15px;color:var(--t2);line-height:1.7}
 .note{margin-top:12px;font-size:13px;color:var(--t3);line-height:1.6;padding-left:15px;text-indent:-15px}
-/* 사진 붙은 블록: 사진을 가운데 크게 → 아래에 설명 (팀 피드백 10/28 21:57 #6) */
+/* 사진 붙은 블록: 사진을 가운데 크게 → 아래에 설명 */
 .wp .fig.big{max-width:880px;margin:0 auto 18px}
 /* 한글은 단어 중간에서 끊지 않는다 (#4 줄바꿈). 일문은 띄어쓰기가 없어 그대로 둔다 */
 html:lang(ko) body{word-break:keep-all}
@@ -118,7 +145,7 @@ html:lang(ko) body{word-break:keep-all}
 .fig figcaption{font-size:12.5px;color:var(--t3);margin-top:6px}
 .fig figcaption .lgy{display:block;margin-top:3px;font-size:12px;color:var(--t3)}
 /* 사진 위 번호(설명 항목과 짝) · 돋보기 */
-/* 번호 크기는 사진 폭에 비례(PC 880px 에서 26px) — 폰에서 캐릭터를 가리지 않게 최소 14px 까지 줄인다(10/28 피드백) */
+/* 번호 크기는 사진 폭에 비례(PC 880px 에서 26px) — 폰에서 캐릭터를 가리지 않게 최소 14px 까지 줄인다 */
 .ph{container-type:inline-size}
 .ph .pin{position:absolute;width:26px;height:26px;width:clamp(14px,2.95cqw,26px);height:clamp(14px,2.95cqw,26px);transform:translate(-50%,-50%);border-radius:50%;background:var(--or);color:#fff;font-size:13px;font-size:clamp(8.5px,1.48cqw,13px);font-weight:800;line-height:1;display:grid;place-items:center;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.45);pointer-events:none}
 .ph .zoom{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(25,31,40,.72);color:#fff;display:grid;place-items:center;cursor:zoom-in}
@@ -128,7 +155,7 @@ html:lang(ko) body{word-break:keep-all}
 @container (max-width:520px){.ph .pin{box-shadow:0 0 0 1.5px #fff,0 1px 3px rgba(0,0,0,.45)}.ph .zoom{width:26px;height:26px;right:6px;bottom:6px}.ph .zoom svg{width:14px;height:14px}}   /* 폰에선 돋보기도 작게(사진 가림 줄이기) */
 .pnum{display:inline-grid;place-items:center;flex:none;width:20px;height:20px;margin-right:6px;border-radius:50%;background:var(--or);color:#fff;font-size:11.5px;font-weight:800;vertical-align:1px}
 .facts.pn>div{grid-template-columns:144px minmax(0,1fr)}
-/* 번호는 항목 이름 뒤에 작게: '화면 구성 ①' (10/28 피드백) */
+/* 번호는 항목 이름 뒤에 작게: '화면 구성 ①'  */
 .facts.pn .pnum{width:16px;height:16px;margin:0 0 0 5px;font-size:10px;vertical-align:1px}
 /* 크게 보기 */
 .lb{position:fixed;inset:0;z-index:60;background:rgba(10,14,20,.92);display:none;align-items:center;justify-content:center;padding:44px 12px 12px;cursor:zoom-out}
@@ -180,10 +207,67 @@ a.mi::after{content:"";position:absolute;right:17px;top:50%;width:7px;height:7px
 .t thead th{background:#F9FAFB;color:var(--t2);font-weight:600;font-size:13px}
 .t tbody th{text-align:left;font-weight:600;white-space:nowrap}
 .t td{color:var(--t2)}
+/* 최대 레벨 수치 강조 */
+/* ── 서브 능력 강조 칸(boost) — 숫자는 pets.js SUBUP 에서 가져온다 ── */
+.bst{background:#191F28;color:#fff;border-radius:16px;padding:30px 30px 26px}
+.bst-k{display:inline-block;background:#FF6B1A;color:#191F28;font-size:13px;font-weight:800;border-radius:5px;padding:4px 10px}
+.bst h3{font-size:34px;font-weight:900;line-height:1.25;letter-spacing:-.02em;margin:12px 0 6px;color:#fff}
+.bst h3 em{font-style:normal;color:#FF9A5C}
+.bst>p{font-size:15.5px;line-height:1.6;color:#D5DAE0}
+.bst-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 18px}
+.bst-g li{background:#262E39;border-radius:12px;padding:16px 16px 18px;display:flex;flex-direction:column}
+.bst-h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-height:42px}
+.bst-h b{text-wrap:balance;font-size:15px;font-weight:700;line-height:1.4;color:#fff}
+.bst-h i{flex:none;font-style:normal;font-size:13px;font-weight:900;color:#191F28;background:#FFB37F;border-radius:5px;padding:2px 7px;white-space:nowrap}
+.bst-v{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;margin:auto 0 12px;padding-top:8px;white-space:nowrap}
+.bst-v s{text-decoration:none;font-size:17px;font-weight:600;color:#B0B8C1}
+.bst-v strong{font-size:36px;font-weight:900;line-height:1.15;letter-spacing:-.02em;color:#FF9A5C}
+.bst-b{height:7px;border-radius:4px;background:#FF6B1A;overflow:hidden;position:relative}
+.bst-b u{position:absolute;left:0;top:0;bottom:0;background:#8B95A1;border-right:2px solid #262E39}
+.bst-f{display:flex;align-items:center;justify-content:space-between;gap:14px 20px}
+.bst-f p{font-size:14px;line-height:1.6;color:#D5DAE0}.bst-f p b{color:#fff}
+.bst-f a{flex:none;background:#fff;color:#191F28;font-size:15px;font-weight:800;text-decoration:none;border-radius:9px;padding:12px 18px}
+@media(max-width:900px){.bst-g{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.bst{padding:22px 16px 18px}.bst h3{font-size:26px}.bst-g{gap:8px}.bst-g li{padding:13px 12px 14px}.bst-h{min-height:62px;flex-direction:column-reverse;justify-content:flex-end;gap:5px}.bst-v{flex-direction:column;gap:0}.bst-v s{font-size:14px}.bst-v strong{font-size:29px}.bst-f{flex-direction:column;align-items:stretch}.bst-f a{text-align:center}}
+.mx{display:flex;align-items:center;gap:9px;margin:7px 0 3px}
+.mx small{font-size:12.5px;font-weight:800;color:#fff;background:#C2410C;border-radius:4px;padding:3px 8px;white-space:nowrap}
+.mx strong{font-size:27px;font-weight:900;line-height:1.15;letter-spacing:-.02em;color:#C2410C;white-space:nowrap}
+.mx0{font-size:13px;color:var(--t3)}
+.t tr:has(.mxr)>*{background:#FFF1E8;color:#C2410C;font-weight:800;font-size:1.15em;border-top:2px solid #C2410C}
 .gdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g,var(--t4));margin-right:6px;vertical-align:1px}
 
+/* 서브 능력 강화 수치(기존 → 변경): 등급 단추로 전환. PC 는 표, 휴대폰은 능력마다 한 칸 */
+.sbu-g{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.sbu-g button{display:flex;align-items:center;gap:6px;height:36px;padding:0 15px;border:1px solid var(--line);border-radius:18px;background:#fff;font-size:14px;font-weight:600;color:var(--t2);cursor:pointer}
+.sbu-g button:hover{border-color:#D1D6DB}
+.sbu-g button .gdot{margin:0}
+.sbu-g button.on{background:var(--t1);border-color:var(--t1);color:#fff}
+.sbu-t td,.sbu-l{font-variant-numeric:tabular-nums}
+.sbu-t thead th{padding:8px 12px}
+.sbu-t .sep{border-left:1px solid var(--line)}
+.sbu-t td.old{color:var(--t3)}
+.sbu-t th.new{color:var(--or-d)}
+.sbu-t td.new{background:#FFFBF8;color:var(--t1);font-weight:600}
+.sbu-t td.new.chg{background:#FFF3EB;color:var(--or-d);font-weight:800}
+.sbu-l{display:none}
+.sbu-l>li{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.sbu-l>li+li{margin-top:8px}
+.sbu-n{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 14px;background:#F9FAFB;border-bottom:1px solid var(--line);font-size:14.5px}
+.sbu-n b{min-width:0;font-weight:700;line-height:1.4}
+.sbu-n span{flex:none;font-size:13px;color:var(--t3)}
+.sbu-n span em{font-style:normal;font-weight:700;color:var(--t1);margin-left:3px}
+.sbu-rs{display:flex}
+.sbu-r{flex:1 1 0;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px;padding:8px 14px 9px;font-size:14.5px}
+.sbu-r+.sbu-r{border-left:1px solid var(--line2)}
+.sbu-r small{flex:1 0 100%;font-size:12px;color:var(--t3)}
+.sbu-r:only-child small{flex:1 1 0;font-size:13px}
+.sbu-r span{color:var(--t3)}
+.sbu-r i{font-style:normal;color:var(--t4)}
+.sbu-r b{font-weight:600}
+.sbu-r b.chg{font-weight:800;color:var(--or-d)}
+
 /* 작은 칸(정의 목록) */
-.facts>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line2)}
+.facts>div{display:grid;grid-template-columns:208px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line2)}
 .facts>div:first-child{border-top:0;padding-top:2px}
 .facts>div:last-child{padding-bottom:0}
 .facts dt{font-size:14px;font-weight:600;color:var(--t3)}
@@ -235,7 +319,7 @@ a.mi::after{content:"";position:absolute;right:17px;top:50%;width:7px;height:7px
 .dd-badge.end{background:var(--line2);color:var(--t3)}
 .dd-badge:empty{display:none}
 .dl-v{font-size:20px;font-weight:800;letter-spacing:-.3px;margin-bottom:12px}
-/* ── 변경 펫 개요 (기획 PDF 구성) ── */
+/* ── 변경 펫 개요 ── */
 .eyb{font-size:12px;font-weight:800;letter-spacing:.4px;color:var(--or);margin-bottom:2px}
 .blk h3.lg{font-size:19px;font-weight:800;letter-spacing:-.4px;margin-bottom:14px}
 .keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
@@ -300,6 +384,7 @@ a.mi::after{content:"";position:absolute;right:17px;top:50%;width:7px;height:7px
 .evr li.last{background:#8FE3EE;border-color:#8FE3EE}.evr li.last span{color:var(--t1)}
 .evlink{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:#0F6E7C;text-decoration:none}
 @media (max-width:759px){
+  .t{min-width:0;font-size:13px}.t th,.t td{padding:9px 5px}.t thead th{font-size:12px}.t tbody th{white-space:normal}.sbu-r{padding:8px 9px 9px;gap:0 4px}
   .keys{grid-template-columns:1fr 1fr}.duo,.gro,.pools,.acq2{grid-template-columns:minmax(0,1fr)}
   .slots{grid-template-columns:1fr 1fr}.blk h3.lg{font-size:17px}
 }
@@ -366,6 +451,7 @@ a.mi::after{content:"";position:absolute;right:17px;top:50%;width:7px;height:7px
 .pet .ic img{width:84%;height:84%;object-fit:contain}
 .gt{position:absolute;left:6px;top:6px;display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;line-height:17px;color:var(--gd);background:rgba(255,255,255,.92);border-radius:4px;padding:0 5px}
 .gt i{width:6px;height:6px;border-radius:50%;background:var(--g)}
+.pet .nw{position:absolute;right:6px;bottom:6px;font-size:10.5px;font-weight:800;line-height:17px;letter-spacing:.2px;color:#fff;background:var(--or-d);border-radius:4px;padding:0 5px}
 .pet b{font-size:13.5px;font-weight:600;line-height:1.35;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pet small{font-size:12px;color:var(--t3);line-height:1.4;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lt{width:56%;aspect-ratio:1/1;border-radius:24%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:24px;line-height:1;background:linear-gradient(150deg,var(--gl),var(--g))}
@@ -454,7 +540,7 @@ a.mi::after{content:"";position:absolute;right:17px;top:50%;width:7px;height:7px
   .logo{font-size:17px}.logo svg{width:24px;height:24px}
   .tabs{margin:0 -16px;padding:0 6px}
   .tabs a{font-size:14.5px}
-  .layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"banner" "main";gap:12px;padding-top:12px;padding-bottom:40px}
+  .layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"upnav" "banner" "pastmsg" "main";gap:12px;padding-top:12px;padding-bottom:40px}
   .side{position:static}
   .banner{height:auto;min-height:0}
   .banner::before{background:linear-gradient(180deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,.3) 55%,rgba(255,255,255,0) 75%)}
@@ -467,6 +553,16 @@ a.mi::after{content:"";position:absolute;right:17px;top:50%;width:7px;height:7px
   .ch-h h2{font-size:19px}
   .ch-h p{font-size:14px}
   .blk{padding:18px 16px}
+  .upnav{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .un{gap:6px;padding:8px 10px}
+  .un svg{width:16px;height:16px}
+  .un small{font-size:11.5px}
+  .un b{font-size:13px}
+  .un-c{order:-1;grid-column:1/-1;flex-direction:row;gap:10px;padding:0}   /* 폰: 날짜·위치를 윗줄로, 단추 두 개는 반반 */
+  #upBot{margin-top:32px}
+  .past-msg{padding:13px 16px}
+  .sbu-p .tw{display:none}
+  .sbu-l{display:block}
   .steps{grid-template-columns:minmax(0,1fr);gap:0}
   .steps li{margin-bottom:28px}.steps li:last-child{margin-bottom:0}
   .steps li:not(:last-child)::after{right:auto;top:auto;left:50%;bottom:-19px;margin-left:-4px;transform:rotate(135deg)}
@@ -482,6 +578,7 @@ a.mi::after{content:"";position:absolute;right:17px;top:50%;width:7px;height:7px
   .cmp .new .tag{background:#FFEFE6;color:var(--or-d)}
   .menu{grid-template-columns:minmax(0,1fr)}
   .facts>div{grid-template-columns:84px minmax(0,1fr);gap:10px}
+  .facts:not(.pn)>div:not(:has(img)){grid-template-columns:minmax(0,1fr);gap:3px}   /* 이름표는 첫 줄, 설명은 아래 줄 */
   .facts.pn>div{grid-template-columns:100px minmax(0,1fr)}   /* 번호 붙은 항목도 폰에선 좁게 — PC 144px 가 폰까지 와서 설명 칸이 반으로 줄던 것(10/29 검수) */
   .bars li{grid-template-columns:72px minmax(0,1fr) 40px;gap:4px 8px}
   .bars .nt{grid-column:2/-1;margin-top:-2px}
@@ -523,10 +620,12 @@ a.mi::after{content:"";position:absolute;right:17px;top:50%;width:7px;height:7px
 </header>
 <nav class="gnb" id="gnb"><div class="in"><div class="tabs" id="tabs"></div></div></nav>
 <div class="in layout">
+  <nav class="upnav" id="upTop" tabindex="-1" hidden></nav>
   <section class="banner" id="top">
     <div class="bt"><span class="ribbon" id="ribbon"></span><h1 id="title"></h1><p id="lead"></p></div>
     <img class="art" src="pet_art.png" alt="">
   </section>
+  <div class="past-msg" id="pastMsg" role="note" hidden></div>
   <aside class="side" id="side"></aside>
   <main id="main"></main>
 </div>
@@ -553,15 +652,30 @@ a.mi::after{content:"";position:absolute;right:17px;top:50%;width:7px;height:7px
 </div>
 
 <script>/* 내용 파일은 매번 새로 받는다 — 브라우저에 남은 옛 내용이 보이지 않게(11/18) */
-["data.js","pets.js","photos.js"].forEach(f => document.write('<script src="' + f + '?v=' + Date.now() + '"><\/script>'));</script>
+window.PET_LOAD = f => document.write('<script src="' + f + '?v=' + Date.now() + '"><\/script>');
+PET_LOAD("updates.js");</script>
+<script>/* 보고 있는 회차: ?date= 가 목록에 있는 지난 날짜면 archive/<날짜>.js, 그 밖에는 최신 data.js */
+(function () {
+  const ups = Array.isArray(window.PET_UPDATES) ? window.PET_UPDATES : [], want = new URLSearchParams(location.search).get("date");
+  window.PET_AT = Math.max(0, ups.findIndex(u => u.d === want));
+  PET_LOAD(PET_AT > 0 ? "archive/" + ups[PET_AT].d + ".js" : "data.js");
+  PET_LOAD("pets.js"); PET_LOAD("photos.js");
+})();</script>
+<script>/* 지난 회차 파일을 못 받으면 최신을 보여 준다 */
+if (!window.NOTICE && PET_AT > 0) { PET_AT = 0; PET_LOAD("data.js"); }</script>
 <script>
 (function () {
 "use strict";
 const N = window.NOTICE || {};
-const PETS = Array.isArray(window.PETS) ? window.PETS : [];
+/* 회차: UPS[0] 이 최신, AT 이 지금 보고 있는 자리. 그 회차보다 뒤에 나온 펫·서브 능력(since)은 숨긴다 */
+const UPS = Array.isArray(window.PET_UPDATES) ? window.PET_UPDATES : [];
+const AT = window.PET_AT || 0, NOW_D = (UPS[AT] || {}).d || "", PAST = AT > 0;
+const inView = x => !x || !x.since || !NOW_D || x.since <= NOW_D;
+const isNew = p => !PAST && !!p.since && p.since === NOW_D;
+const PETS = (Array.isArray(window.PETS) ? window.PETS : []).filter(inView);
 const PHOTOS = window.PHOTOS || {};
 const ICONS = window.PET_ICONS || {};
-const SUBS = Array.isArray(window.SUBS) ? window.SUBS : [];
+const SUBS = (Array.isArray(window.SUBS) ? window.SUBS : []).filter(inView);
 const qs = new URLSearchParams(location.search);
 const SHOT = qs.has("shot");
 if (SHOT) document.documentElement.classList.add("shot");
@@ -570,7 +684,7 @@ const LANGS = ["kr", "en", "jp"].filter(l => N[l]);
 const HTML_LANG = { kr: "ko", en: "en", jp: "ja" };
 const LANG_NAME = { kr: "KR", en: "EN", jp: "JP" };
 
-/* 등급별 언어 무관 값(만렙·재료 경험치) — 펫 시스템 가이드(10/26) 기준. 색은 화면 규칙. */
+/* 등급별 언어 무관 값(만렙·재료 경험치). 색은 화면 규칙. */
 const GD = {
   P: { c: "#8E7CF0", d: "#6A55DC", l: "#C9C0F8", b: "#F1EEFD", max: 15, feed: 200 },
   G: { c: "#E0A400", d: "#9C7000", l: "#F4D77A", b: "#FDF5DC", max: 12, feed: 50 },
@@ -682,8 +796,28 @@ window.__icFail = img => {
   s.textContent = img.dataset.l || "?"; img.replaceWith(s);
 };
 
+/* ── 서브 능력 강화 표 ── 행: [이름(kr), 등장값, 1강화 기존, 1강화 변경, (2강화 기존, 2강화 변경)] */
+let SBU = "P";
+const SBU_HEAD = {
+  kr: { name: "서브 능력", init: "등장", up1: "1차 강화", up2: "2차 강화", before: "기존", after: "변경" },
+  en: { name: "Sub ability", init: "Initial", up1: "1st upgrade", up2: "2nd upgrade", before: "Before", after: "After" },
+  jp: { name: "サブ能力", init: "初期", up1: "1回目の強化", up2: "2回目の強化", before: "変更前", after: "変更後" }
+};
+function subName(kr) {
+  const s = SUBS.find(x => x.name && x.name.kr === kr), n = (window.SUBUP_NAMES || {})[kr];
+  return (s && s.name[L]) || (n && n[L]) || (s && tx(s.name)) || kr;
+}
+function subupHTML(rows, h) {
+  const two = rows.some(r => r.length > 4), ups = two ? [[2, h.up1], [4, h.up2]] : [[2, h.up1]];
+  const v = x => x == null || x === "" ? "–" : esc(x), chg = (r, i) => r[i + 1] != null && r[i + 1] !== "" && r[i] !== r[i + 1] ? " chg" : "";
+  return `<div class="tw"><table class="t sbu-t"><thead><tr><th scope="col" rowspan="2">${h.name}</th><th scope="col" rowspan="2">${h.init}</th>${ups.map(p => `<th scope="colgroup" colspan="2" class="sep">${p[1]}</th>`).join("")}</tr><tr>${ups.map(() => `<th scope="col" class="sep">${h.before}</th><th scope="col" class="new">${h.after}</th>`).join("")}</tr></thead><tbody>${rows.map(r =>
+      `<tr><th scope="row">${esc(subName(r[0]))}</th><td>${v(r[1])}</td>${ups.map(([i]) => `<td class="old sep">${v(r[i])}</td><td class="new${chg(r, i)}">${v(r[i + 1])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` +
+    `<ul class="sbu-l">${rows.map(r => `<li><div class="sbu-n"><b>${esc(subName(r[0]))}</b><span>${h.init}<em>${v(r[1])}</em></span></div><div class="sbu-rs">${ups.map(([i, name]) =>
+      `<div class="sbu-r"><small>${name}</small><span>${v(r[i])}</span><i aria-hidden="true">→</i><b class="${chg(r, i).trim()}">${v(r[i + 1])}</b></div>`).join("")}</div></li>`).join("")}</ul>`;
+}
+
 /* ── 블록 ── */
-/* 비교표 항목 배지: data 행 4번째 값 up 개선 / change 변경 / keep 유지 (2026-11-18 사용자 지시 — "좋아진 점" 은 한국어 UI 에서 어색) */
+/* 비교표 항목 배지: data 행 4번째 값 up 개선 / change 변경 / keep 유지 */
 const CMP_TAG = { up: { kr: "개선", en: "Improved", jp: "改善" }, change: { kr: "변경", en: "Changed", jp: "変更" }, keep: { kr: "유지", en: "Kept", jp: "維持" } };
 const MENU_PHOTO = { "PET LINEUP": "lineup", "ADOPT PET": "adopt", "PET HOUSE": "house", "PET COMBINATION": "combination" };
 const hasPhotoBlock = k => ((N[L] || {}).chapters || []).some(c => (c.blocks || []).some(b => b.photo === k && b.type !== "img" && b.type !== "alert"));
@@ -695,7 +829,7 @@ function box(b, inner, cls) {
   if (b.photo) return `<div class="blk wp ${cls || ""}" id="ph-${esc(b.photo)}">${head}${photoHTML(b.photo, b.marks, "big")}<div class="cm">${inner}</div></div>`;
   return `<div class="blk ${cls || ""}">${head}${inner}</div>`;
 }
-// 기존 위치는 빗금 없이 글자만 흐리게(10/28 피드백 "빗금 제거")
+// 기존 위치는 빗금 없이 글자만 흐리게
 const beforeHTML = s => `<p class="before">${s}</p>`;
 const R = {
   text: b => box(b, `<div class="rt">${b.text || ""}</div>`),
@@ -716,7 +850,8 @@ const R = {
     const inner = `<b>${m[0] || ""}</b>${m[1] ? `<span class="en">${m[1]}</span>` : ""}${m[2] ? `<p>${m[2]}</p>` : ""}`;
     // 인게임 메뉴 영문명 → '펫 시스템 설명'의 그 화면 칸(사진키). 칸이 없으면 data 의 4번째 값(단원)으로
     const ph = MENU_PHOTO[String(m[1] || "").toUpperCase()];
-    const to = ph && hasPhotoBlock(ph) ? "ph-" + ph : m[3];
+    const key = ph && [ph + "_1223", ph].find(hasPhotoBlock);   // 회차마다 사진 키가 다를 수 있다
+    const to = key ? "ph-" + key : m[3];
     return `<li>${to ? `<a class="mi" href="#${esc(to)}">${inner}</a>` : `<div class="mi">${inner}</div>`}</li>`;
   }).join("")}</ul>${noteHTML(b.note)}`),
   img: b => {
@@ -729,8 +864,26 @@ const R = {
   alert: b => `<div class="alert"><span class="ic" aria-hidden="true">!</span><div>${b.text || ""}${b.photo ? photoHTML(b.photo) : ""}</div></div>`,
   table: b => box(b, `${descHTML(b.text)}<div class="tw"><table class="t"><thead><tr>${(b.head || []).map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${(b.rows || []).map(r =>
     `<tr>${r.map((c, j) => { if (j) return `<td>${c}</td>`; const k = gradeOf(c); return `<th scope="row">${k ? `<i class="gdot" style="${gVars(k)}"></i>` : ""}${c}</th>`; }).join("")}</tr>`).join("")}</tbody></table></div>${noteHTML(b.note)}`),
+  /* 서브 능력 강화 수치: pets.js 의 SUBUP 을 등급 단추로 바꿔 가며 보여 준다 */
+  subup: b => {
+    const D = window.SUBUP || {}, gs = ORDER.filter(k => Array.isArray(D[k]) && D[k].length);
+    if (!gs.length) return "";
+    const g = gs.indexOf(SBU) >= 0 ? SBU : gs[0], u = U(), h = Object.assign({}, SBU_HEAD[L] || SBU_HEAD.en, b.head || {});
+    return box(b, `${descHTML(b.text)}<div class="sbu"><div class="sbu-g" role="group" aria-label="${esc(u.gradeL)}">${gs.map(k =>
+      `<button type="button" data-sbu="${k}" class="${k === g ? "on" : ""}" aria-pressed="${k === g}" style="${gVars(k)}"><i class="gdot"></i>${esc(u.grade[k])}</button>`).join("")}</div>${gs.map(k =>
+      `<div class="sbu-p" data-g="${k}"${k === g ? "" : " hidden"}>${subupHTML(D[k], h)}</div>`).join("")}</div>${noteHTML(b.note)}`);
+  },
+  // 서브 능력 강조 칸 — items 는 SUBUP.P 의 한국어 이름. 2차 강화 전·후를 표에서 읽는다
+  boost: b => {
+    const rows = ((window.SUBUP || {}).P || []);
+    return `<div class="blk bst"><span class="bst-k">${b.tag}</span><h3>${b.title}</h3><p>${b.text}</p><ul class="bst-g">${(b.items || []).map(k => {
+      const r = rows.find(x => x[0] === k[0]); if (!r) return "";
+      const x = parseFloat(r[4]), y = parseFloat(r[5]), n = Math.floor(y / x * 10 + 1e-6) / 10;
+      return `<li><div class="bst-h"><b>${k[1]}</b><i>${b.times.replace("{n}", n)}</i></div><div class="bst-v"><s>${r[4]} →</s><strong>${r[5]}</strong></div><div class="bst-b"><u style="width:${x / y * 100}%"></u></div></li>`;
+    }).join("")}</ul><div class="bst-f"><p>${b.foot}</p><a href="#subup">${b.btn}</a></div></div>`;
+  },
   facts: b => { const nums = pinNums(b.marks);
-    // 번호는 항목 이름 뒤에 작게('화면 구성 ①') — 항목 이름은 모두 같은 위치에서 시작(10/28 피드백)
+    // 번호는 항목 이름 뒤에 작게('화면 구성 ①') — 항목 이름은 모두 같은 위치에서 시작
     return box(b, `${descHTML(b.text)}<dl class="facts${nums.some(Boolean) ? " pn" : ""}">${(b.items || []).map((f, i) => `<div><dt>${f[0] || ""}${nums[i] ? `<span class="pnum">${nums[i]}</span>` : ""}</dt><dd>${f[1] || ""}</dd></div>`).join("")}</dl>${noteHTML(b.note)}`); },
   bars: b => box(b, `${descHTML(b.text)}<ul class="bars">${(b.items || []).map(x => {
     const k = gradeOf(x[0]), v = Math.max(0, Math.min(100, parseFloat(x[1]) || 0));
@@ -742,7 +895,7 @@ const R = {
     return `<div class="sg" style="${k ? gVars(k) : ""}"><h4><i class="gdot"></i>${g.g || ""}</h4><ul>${(g.rows || []).map(r => `<li><s>${r[0] || ""}</s><span class="ar">→</span><b>${r[1] || ""}</b></li>`).join("")}</ul></div>`;
   }).join("")}</div>${noteHTML(b.note)}`),
   deadline: b => `<div class="blk"><details class="fold"${!b.fold || SHOT ? " open" : ""}><summary><h3>${b.label || ""}</h3><span class="dd-badge" data-dl="${esc(b.deadline || "")}"></span>${SVG.chev}</summary><div class="fold-bd">${descHTML(b.text)}${b.v ? `<div class="dl-v">${b.v}</div>` : ""}${(b.items || []).length ? `<ul class="chips">${b.items.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}${noteHTML(b.note)}</div></details></div>`,
-  /* ── 변경 펫 개요(기획 PDF '펫 가이드 · 변경점 오버뷰' 10/28 구성) ── */
+  /* ── 변경 펫 개요 ── */
   // 핵심 변경점 카드 01~05
   keys: b => `<div class="blk"><ol class="keys">${(b.items || []).map((k, i) => `<li><span class="kn">${String(i + 1).padStart(2, "0")}</span><b>${k[0]}</b><p>${k[1]}</p></li>`).join("")}</ol></div>`,
   // 기존 → 변경 흐름 두 칸 + 아래 알림
@@ -826,7 +979,7 @@ let Q = "", GF = "all", VIEW = [];
 const HAY = PETS.map(p => norm([p.kr, p.en, p.jp, p.ability && p.ability.kr, p.ability && p.ability.en, p.ability && p.ability.jp].filter(Boolean).join("|")));
 function cardHTML(i) {
   const p = PETS[i], u = U();
-  return `<button type="button" class="pet" data-i="${i}" style="${gVars(p.grade)}"><span class="ic">${iconHTML(p)}<span class="gt"><i></i>${esc(u.grade[p.grade] || p.grade || "")}</span></span><b>${esc(petName(p))}</b><small>${esc(abil(p))}</small></button>`;
+  return `<button type="button" class="pet" data-i="${i}" style="${gVars(p.grade)}"><span class="ic">${iconHTML(p)}<span class="gt"><i></i>${esc(u.grade[p.grade] || p.grade || "")}</span>${isNew(p) ? '<span class="nw">NEW</span>' : ""}</span><b>${esc(petName(p))}</b><small>${esc(abil(p))}</small></button>`;
 }
 function renderDex() {
   const grid = $("#dxgrid"); if (!grid) return;
@@ -969,12 +1122,19 @@ document.addEventListener("keydown", e => {
 document.addEventListener("click", e => {
   const c = e.target.closest(".pet"); if (c) { openPet(+c.dataset.i, VIEW.slice()); return; }
   const g = e.target.closest("#dxg button"); if (g) { GF = g.dataset.g; renderDex(); return; }
+  const sb = e.target.closest("[data-sbu]");
+  if (sb) {   // 서브 강화 표 등급 전환(언어를 바꿔도 고른 등급 유지)
+    SBU = sb.dataset.sbu; const w = sb.closest(".sbu");
+    w.querySelectorAll("[data-sbu]").forEach(x => { const on = x === sb; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+    w.querySelectorAll(".sbu-p").forEach(x => { x.hidden = x.dataset.g !== SBU; });
+    return;
+  }
   if (e.target.closest("#dxc")) { e.preventDefault(); Q = ""; $("#dxq").value = ""; renderDex(); $("#dxq").focus(); return; }
   const lb = e.target.closest("#langs button");
   if (lb && lb.dataset.l !== L && N[lb.dataset.l]) {
     L = lb.dataset.l;
     const p = new URLSearchParams(location.search); p.set("lang", L);
-    // 언어를 바꾸면 맨 위에서 다시 시작한다 — 주소의 #단원 표시도 지운다(10/28 사용자 지시)
+    // 언어를 바꾸면 맨 위에서 다시 시작한다 — 주소의 #단원 표시도 지운다
     try { history.replaceState(history.state, "", location.pathname + "?" + p.toString()); } catch (_) {}
     render();
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
@@ -1017,6 +1177,58 @@ function tick() {
   });
 }
 
+/* ── 회차 이동: 왼쪽 이전(오래된 쪽) / 오른쪽 다음(최신 쪽). 이동은 진짜 링크라 새 창으로도 열린다 ── */
+const UPT = {
+  kr: { nav: "업데이트 이동", prev: "이전 업데이트", next: "다음 업데이트", first: "첫 업데이트입니다", last: "최신 업데이트입니다", pos: "전체 {n}개 중 {i}번째 업데이트",
+        past: "<b>지난 업데이트 내용입니다.</b> 수치가 지금과 다를 수 있습니다.", latest: "최신 내용 보기" },
+  en: { nav: "Browse updates", prev: "Previous update", next: "Next update", first: "This is the first update", last: "This is the latest update", pos: "Update {i} of {n}",
+        past: "<b>You are viewing a past update.</b> Values may differ from the current ones.", latest: "See the latest" },
+  jp: { nav: "アップデートの移動", prev: "前のアップデート", next: "次のアップデート", first: "これが最初です", last: "これが最新です", pos: "全{n}件中{i}件目のアップデート",
+        past: "<b>過去のアップデート内容です。</b>数値が現在と異なる場合があります。", latest: "最新の内容を見る" }
+};
+const upHref = i => i <= 0 ? `?lang=${L}` : `?date=${UPS[i].d}&lang=${L}`;
+function upNavHTML() {
+  const t = UPT[L] || UPT.en, n = UPS.length, i = n - AT;   // 점은 왼쪽이 오래된 회차
+  const name = u => u[L] || u.en || u.kr || "", year = NOW_D.slice(0, 4);
+  const day = d => (d.slice(0, 4) === year ? d.slice(5) : d).replace(/-/g, "/");
+  const arr = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d < 0 ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"}"/></svg>`;
+  const side = (k, cls, label, end, d) => {
+    const u = UPS[k], text = `<span><small>${label}</small><b>${u ? `${day(u.d)} ${esc(name(u))}` : end}</b></span>`, body = d < 0 ? arr(d) + text : text + arr(d);
+    return u ? `<a class="un ${cls}" href="${esc(upHref(k))}" aria-label="${esc(`${label}: ${u.d.replace(/-/g, "/")} ${name(u)}`)}">${body}</a>` : `<span class="un ${cls} off">${body}</span>`;
+  };
+  const pos = n <= 7 ? UPS.map((_, k) => `<i${k === i - 1 ? ' class="on"' : ""}></i>`).join("") : `${i} / ${n}`;
+  return side(AT + 1, "older", t.prev, t.first, -1) +
+    `<div class="un-c"><b>${NOW_D.replace(/-/g, "/")}</b><span class="un-d" role="img" aria-label="${esc(t.pos.replace("{n}", n).replace("{i}", i))}">${pos}</span></div>` +
+    side(AT - 1, "newer", t.next, t.last, 1);
+}
+function renderUp() {
+  const t = UPT[L] || UPT.en, html = UPS.length > 1 ? upNavHTML() : "";
+  document.querySelectorAll(".upnav").forEach(el => { el.hidden = !html; el.innerHTML = html; el.setAttribute("aria-label", t.nav); });
+  const m = $("#pastMsg"); m.hidden = !PAST;
+  m.innerHTML = PAST ? `<p>${t.past}</p><a href="${esc(upHref(0))}">${t.latest} →</a>` : "";
+}
+/* d: -1 이전(오래된) / 1 다음(최신) */
+function goUp(d, key) {
+  const a = $("#upTop ." + (d < 0 ? "older" : "newer"));
+  if (!a || !a.href) return;
+  if (key) { try { sessionStorage.setItem("petUpKey", "1"); } catch (_) {} }   // 키보드로 넘기면 다음 화면에서도 이어서 넘길 수 있게
+  location.href = a.href;
+}
+document.addEventListener("keydown", e => {
+  if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !e.target.closest || !e.target.closest(".upnav")) return;
+  e.preventDefault(); goUp(e.key === "ArrowLeft" ? -1 : 1, true);
+});
+[$("#upTop"), $("#top")].forEach(el => {   // 손가락으로 옆으로 밀기: 이동 줄과 배너에서만
+  let s = null;
+  el.addEventListener("touchstart", e => { s = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+  el.addEventListener("touchcancel", () => { s = null; }, { passive: true });
+  el.addEventListener("touchend", e => {
+    if (!s) return;
+    const dx = e.changedTouches[0].clientX - s.x, dy = e.changedTouches[0].clientY - s.y; s = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) goUp(dx > 0 ? -1 : 1);
+  }, { passive: true });
+});
+
 /* ── 그리기 ── */
 function render() {
   const t = N[L];
@@ -1033,17 +1245,17 @@ function render() {
   const ch = Array.isArray(t.chapters) ? t.chapters : [];
   $("#gnb").setAttribute("aria-label", u.tabs);
   $("#tabs").innerHTML = ch.map(c => `<a href="#${esc(c.id)}" data-id="${esc(c.id)}">${c.nav || c.title || ""}</a>`).join("");
-  $("#side").hidden = true;   // 안내서라 '확인된 이슈' 칸은 쓰지 않는다 (10/28 사용자 지시)
+  $("#side").hidden = true;   // 안내서라 '확인된 이슈' 칸은 쓰지 않는다 
   $("#main").innerHTML = ch.map(c =>
     `<section class="ch" id="${esc(c.id)}" aria-labelledby="h-${esc(c.id)}"><div class="ch-h"><h2 id="h-${esc(c.id)}">${c.title || ""}</h2>${c.q ? `<p>${c.q}</p>` : ""}</div>${(c.blocks || []).map(b => block(b, t)).join("")}</section>`).join("") +
-    `<footer class="foot"><p>© JOYCITY · 3on3 FreeStyle</p></footer>`;   // 인사말·날짜 없이 제작사만 (10/28 사용자 지시)
+    `<nav class="upnav" id="upBot" hidden></nav><footer class="foot"><p>© JOYCITY · 3on3 FreeStyle</p></footer>`;   // 인사말·날짜 없이 제작사만 
   const q = $("#dxq");
   if (q) { q.value = Q; q.placeholder = u.search; q.setAttribute("aria-label", u.search); $("#dxc").setAttribute("aria-label", u.clear); }
   dlg.setAttribute("aria-label", u.dialog);
   $("#dlgX").setAttribute("aria-label", u.close);
   btnP.querySelector("span").textContent = u.prev;
   btnN.querySelector("span").textContent = u.next;
-  renderDex(); tick(); SPY = null; spy(); tabFade(); fitCmp();
+  renderUp(); renderDex(); tick(); SPY = null; spy(); tabFade(); fitCmp();
   if (!ov.hidden && CUR >= 0) fillPet();
 }
 
@@ -1056,7 +1268,7 @@ function fitCmp() {
 }
 addEventListener("resize", fitCmp);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCmp);   // 웹글꼴이 늦게 와도 다시 맞춤
-/* 사진 크게 보기: 사진·돋보기를 누르면 번호까지 그대로 화면 가득 (팀 피드백 #4) */
+/* 사진 크게 보기: 사진·돋보기를 누르면 번호까지 그대로 화면 가득 */
 const lb = $("#lb"), lbB = $("#lbB");
 function openLb(ph) { lbB.innerHTML = ""; const c = ph.cloneNode(true); c.querySelectorAll(".zoom,.mk").forEach(x => x.remove()); lbB.appendChild(c); lb.classList.add("on"); lockScroll(true); }
 function closeLb() { lb.classList.remove("on"); lbB.innerHTML = ""; if (ov.hidden) lockScroll(false); }
@@ -1080,9 +1292,10 @@ try { history.scrollRestoration = "manual"; } catch (_) {}
 render();
 jumpVis();
 setInterval(tick, 60000);
-// 링크로 들어오면 항상 맨 위에서 시작한다 — 주소에 #칸이 붙어 있어도 그 칸으로 내려가지 않고, #칸 표시도 지운다(10/28·11/17 사용자 지시)
+// 링크로 들어오면 항상 맨 위에서 시작한다 — 주소에 #칸이 붙어 있어도 그 칸으로 내려가지 않고, #칸 표시도 지운다
 if (location.hash) { try { history.replaceState(history.state, "", location.pathname + location.search); } catch (_) {} }
 scrollTo(0, 0);
+try { if (sessionStorage.getItem("petUpKey")) { sessionStorage.removeItem("petUpKey"); $("#upTop").focus({ preventScroll: true }); } } catch (_) {}
 /* ?pet=<한글 이름> 으로 들어오면 바로 열기 */
 const want = qs.get("pet");
 if (want) {
