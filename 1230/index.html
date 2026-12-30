@@ -970,18 +970,18 @@ window.SUBUP_NAMES = {};
 </script>
 <script>
 window.PHOTOS = {
-  reset_button: { src: "img/reset_button.jpg",
+  reset_button: { src: { kr: "img/reset_button.jpg", en: "img/reset_button_en.jpg", jp: "img/reset_button_en.jpg" },
     label: {"kr": "재설정 버튼", "en": "Reroll Button", "jp": "再設定ボタン"},
-    cap: {"kr": "서브 능력 아래의 재설정 버튼을 누릅니다.", "en": "Press the Reroll button below the Sub Abilities. (Korean version shown)", "jp": "サブ能力の下にある再設定ボタンを押します。（画面は韓国語版）"} },
-  reset_material: { src: "img/reset_material.jpg",
+    cap: {"kr": "서브 능력 아래의 재설정 버튼을 누릅니다.", "en": "Press the Reroll button below the Sub Abilities. (In-game text may differ slightly.)", "jp": "サブ能力の下にある再設定ボタンを押します。（画面は英語版です。ゲーム内の表記と異なる場合があります）"} },
+  reset_material: { src: { kr: "img/reset_material.jpg", en: "img/reset_material_en.jpg", jp: "img/reset_material_en.jpg" },
     label: {"kr": "재료 펫 선택", "en": "Choose a Material Pet", "jp": "素材ペットの選択"},
-    cap: {"kr": "흰 체크가 표시된 펫이 재료로 소모됩니다.", "en": "The pet with the white check mark is used as material. (Korean version shown)", "jp": "白いチェックが付いたペットが素材として消費されます。（画面は韓国語版）"} },
-  reset_confirm: { src: "img/reset_confirm.jpg",
+    cap: {"kr": "흰 체크가 표시된 펫이 재료로 소모됩니다.", "en": "The pet with the white check mark is used as material. (In-game text may differ slightly.)", "jp": "白いチェックが付いたペットが素材として消費されます。（画面は英語版です。ゲーム内の表記と異なる場合があります）"} },
+  reset_confirm: { src: { kr: "img/reset_confirm.jpg", en: "img/reset_confirm_en.jpg", jp: "img/reset_confirm_en.jpg" },
     label: {"kr": "재설정 확인", "en": "Reroll Confirmation", "jp": "再設定の確認"},
-    cap: {"kr": "현재 서브 능력과 소모되는 펫을 마지막으로 확인합니다.", "en": "Check the current Sub Abilities and the pet to be used one last time. (Korean version shown)", "jp": "現在のサブ能力と消費されるペットを最後に確認します。（画面は韓国語版）"} },
-  reset_result: { src: "img/reset_result.jpg",
+    cap: {"kr": "현재 서브 능력과 소모되는 펫을 마지막으로 확인합니다.", "en": "Check the current Sub Abilities and the pet to be used one last time. (In-game text may differ slightly.)", "jp": "現在のサブ能力と消費されるペットを最後に確認します。（画面は英語版です。ゲーム内の表記と異なる場合があります）"} },
+  reset_result: { src: { kr: "img/reset_result.jpg", en: "img/reset_result_en.jpg", jp: "img/reset_result_en.jpg" },
     label: {"kr": "재설정 결과", "en": "Reroll Result", "jp": "再設定の結果"},
-    cap: {"kr": "왼쪽이 변경 전, 오른쪽이 변경 후입니다. 흰 칸의 수가 강화 단계입니다. (1칸 등장, 2칸 1차 강화, 3칸 2차 강화)", "en": "Left: before, right: after. The white bars show the upgrade level. (1 bar: initial, 2 bars: 1st upgrade, 3 bars: 2nd upgrade) (Korean version shown)", "jp": "左が変更前、右が変更後です。白いマスの数が強化段階です。（1マス：初期、2マス：1回目の強化、3マス：2回目の強化）（画面は韓国語版）"} },
+    cap: {"kr": "왼쪽이 변경 전, 오른쪽이 변경 후입니다. 흰 칸의 수가 강화 단계입니다. (1칸 등장, 2칸 1차 강화, 3칸 2차 강화)", "en": "Left: before, right: after. The white bars show the upgrade level. (1 bar: initial, 2 bars: 1st upgrade, 3 bars: 2nd upgrade) (In-game text may differ slightly.)", "jp": "左が変更前、右が変更後です。白いマスの数が強化段階です。（1マス：初期、2マス：1回目の強化、3マス：2回目の強化）（画面は英語版です。ゲーム内の表記と異なる場合があります）"} },
   house_expand: { src: "img/house_expand.jpg", legacy: true,
     label: {"kr": "펫 하우스 확장", "en": "Pet House Expansion", "jp": "ペットハウス拡張"},
     cap: {"kr": "확장 후: 보유 · 칸 수가 60/200 → 60/220으로 늘어났습니다.", "en": "After expanding: 60/200 → 60/220.", "jp": "拡張後：60/200 → 60/220 に増えました。"} },
@@ -1200,7 +1200,7 @@ function photoHTML(key, marks, cls) {
   const label = tx(ph.label) || key;
   const cap = tx(ph.cap);
   const inner = ph.src
-    ? `<div class="ph"><img src="${esc(ph.src)}" alt="${esc(label)}" data-label="${esc(label)}" onerror="__phFail(this)">${pinsHTML(marks)}${ph.mock ? `<span class="mk">${esc(U().mock)}</span>` : ""}<button type="button" class="zoom" aria-label="${esc(U().zoom || "크게 보기")}">${SVG.zoom}</button></div>`
+    ? `<div class="ph"><img src="${esc(tx(ph.src))}" alt="${esc(label)}" data-label="${esc(label)}" onerror="__phFail(this)">${pinsHTML(marks)}${ph.mock ? `<span class="mk">${esc(U().mock)}</span>` : ""}<button type="button" class="zoom" aria-label="${esc(U().zoom || "크게 보기")}">${SVG.zoom}</button></div>`
     : phEmpty(label);
   const lg = ph.legacy && U().legacyPhoto ? `<span class="lgy">${U().legacyPhoto}</span>` : "";
   return `<figure class="fig${cls ? " " + cls : ""}">${inner}${cap || lg ? `<figcaption>${cap || ""}${lg}</figcaption>` : ""}</figure>`;
