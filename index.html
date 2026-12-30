@@ -774,7 +774,7 @@ function photoHTML(key, marks, cls) {
   const label = tx(ph.label) || key;
   const cap = tx(ph.cap);
   const inner = ph.src
-    ? `<div class="ph"><img src="${esc(ph.src)}" alt="${esc(label)}" data-label="${esc(label)}" onerror="__phFail(this)">${pinsHTML(marks)}${ph.mock ? `<span class="mk">${esc(U().mock)}</span>` : ""}<button type="button" class="zoom" aria-label="${esc(U().zoom || "크게 보기")}">${SVG.zoom}</button></div>`
+    ? `<div class="ph"><img src="${esc(tx(ph.src))}" alt="${esc(label)}" data-label="${esc(label)}" onerror="__phFail(this)">${pinsHTML(marks)}${ph.mock ? `<span class="mk">${esc(U().mock)}</span>` : ""}<button type="button" class="zoom" aria-label="${esc(U().zoom || "크게 보기")}">${SVG.zoom}</button></div>`
     : phEmpty(label);
   const lg = ph.legacy && U().legacyPhoto ? `<span class="lgy">${U().legacyPhoto}</span>` : "";
   return `<figure class="fig${cls ? " " + cls : ""}">${inner}${cap || lg ? `<figcaption>${cap || ""}${lg}</figcaption>` : ""}</figure>`;

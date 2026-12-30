@@ -1,8 +1,8 @@
 window.NOTICE = {
-  updated: "2026-12-23",
+  updated: "2026-12-30",
   kr: {
-    site: "펫 가이드", ribbon: "2026/12/23 업데이트", title: "펫 시스템 개선",
-    lead: "펫의 서브 능력이 더 강해졌습니다! 달라진 펫 시스템을 지금 바로 확인하세요!",
+    site: "펫 가이드", ribbon: "2026/12/30 업데이트", title: "서브 능력 재설정 추가",
+    lead: "원하는 서브 능력이 나오지 않았나요? 이제 키운 펫의 레벨은 그대로 두고 서브 능력을 다시 받을 수 있습니다!",
     ended: "종료", foot: "앞으로도 이용자분들께서 불편을 겪지 않도록 최선을 다하겠습니다. 감사합니다.",
     st: { checking: "확인 중", planned: "수정 예정", fixed: "수정 완료" }, dl: { found: "확인일", fixed: "수정일" },
     issuesLabel: "확인된 이슈", issuesEmpty: "현재 확인된 이슈가 없습니다.",
@@ -18,32 +18,32 @@ window.NOTICE = {
         S: { sub: "1칸 (Lv.3 해금)", up: "–", how: "<b>입양</b> 시 25% 확률(실버 4종 중 하나)로 나오거나, <b>브론즈 펫 조합</b>에 성공(60%)하면 얻을 수 있습니다." },
         B: { sub: "없음", up: "–", how: "<b>입양</b> 시 60% 확률(브론즈 6종 중 하나)로 나옵니다." } } },
     chapters: [
-      { id: "overview", nav: "12/23 변경 사항", title: "12/23 업데이트로 이렇게 바뀌었습니다", q: "서브 능력이 더 강해지고, 펫 뽑기에서도 플래티넘 펫을 획득할 수 있습니다.",
+      { id: "overview", nav: "12/30 변경 사항", title: "12/30 업데이트로 이렇게 바뀌었습니다", q: "플래티넘 펫의 서브 능력과 강화를 다시 받는 재설정 기능이 추가되었습니다.",
         blocks: [
-          {"type": "boost", "tag": "서브 능력 상향", "title": "플래티넘 펫 2차 강화, <em>최대 2배</em>", "text": "업데이트 전 → 후 수치입니다. 같은 서브 능력이 두 번(<span style='white-space:nowrap'>Lv.12 · 15</span>) 강화되었을 때 기준입니다.", "times": "{n}배", "foot": "골드 펫과 플래티넘 펫의 <b>1차 강화 수치도 함께 상향</b>되었습니다.<br><b>이미 강화한 펫에도 자동으로 적용</b>됩니다.", "btn": "모든 능력 수치 보기", "items": [["3점 슛 성공률", "3점 슛 성공률"], ["중거리 슛 성공률", "중거리 슛 성공률"], ["스틸 성공률", "스틸 성공률"], ["일반 이동 속도", "일반 이동 속도"]]},
-          {"type": "keys", "items": [["서브 능력 강화 수치 상향", "골드는 1차, 플래티넘은 1 · 2차 강화 수치 상승"], ["펫 뽑기에서 플래티넘 획득", "5% 확률로 플래티넘 펫 등장"], ["골드 펫 확률 2배", "펫 뽑기 골드 확률 5% → 10%"], ["신규 플래티넘 펫 2종", "스네이키 · 스니키 추가"], ["이미 강화한 펫에도 적용", "따로 할 일 없이 새 수치로 적용"]]},
-          {"type": "compare", "label": "변경 전과 후 한눈에 보기", "head": ["구분", "변경 전", "변경 후"], "rows": [["골드 펫 1차 강화<br>(3점 슛 성공률 예시)", "4%", "6%", "up"], ["플래티넘 펫 1차 강화<br>(3점 슛 성공률 예시)", "4%", "6%", "up"], ["플래티넘 펫 2차 강화<br>(3점 슛 성공률 예시)", "6%", "12%", "up"], ["펫 뽑기 플래티넘 확률", "0%", "5%", "up"], ["펫 뽑기 골드 확률", "5%", "10%", "up"], ["펫 뽑기 브론즈 확률", "70%", "60%", "change"], ["플래티넘 펫 종류", "26종", "28종 (신규 2종 추가)", "up"], ["서브 능력이 처음 등장할 때의 수치<br>(3점 슛 성공률 예시)", "2%", "2%", "keep"]], "note": "모든 서브 능력의 수치는 '서브 능력 상향'에서, 등급별 확률은 '펫 뽑기 확률'에서 확인할 수 있습니다."} ] },
+          {"type": "keys", "items": [["서브 능력 재설정 추가", "서브 능력과 강화가 모두 무작위로 다시 결정"], ["레벨은 그대로", "키운 레벨과 경험치 유지"], ["플래티넘 펫 Lv.3부터", "만렙이 아니어도 가능"], ["포인트 또는 코인", "원하는 재화를 골라 사용"], ["강화 단계 표시 개선", "강화가 붙은 능력을 한눈에 확인"]]},
+          {"type": "table", "label": "재설정하면 무엇이 바뀌나요?", "head": ["구분", "재설정 후"], "rows": [["서브 능력", "<b>모두 다시 결정</b>"], ["서브 능력 강화 (Lv.12 · 15)", "<b>모두 다시 결정</b>"], ["펫 레벨 · 경험치", "그대로 유지"], ["고유 능력", "그대로 유지"], ["장착 · 잠금 상태", "그대로 유지"]]},
+          {"type": "img", "label": "재설정 결과 화면", "photo": "reset_result"} ] },
 
-      { id: "subup", nav: "서브 능력 상향", title: "서브 능력, 얼마나 강해졌나요?", q: "서브 능력이 강화될 때 오르는 수치가 상향되었습니다. 등급을 눌러 능력별 수치를 확인하세요.",
+      { id: "cost", nav: "조건과 비용", title: "무엇이 필요한가요?", q: "재료로 쓸 플래티넘 펫 1마리와 포인트 또는 코인이 필요합니다.",
         blocks: [
-          {"type": "subup", "label": "서브 능력 강화 수치 (변경 전 → 변경 후)", "text": "표의 수치는 강화가 적용된 뒤의 최종 수치입니다.", "head": {"name": "서브 능력", "init": "등장", "up1": "1차 강화", "up2": "2차 강화", "before": "변경 전", "after": "변경 후"}, "note": "2차 강화는 같은 서브 능력에 강화가 두 번 적용되었을 때의 수치입니다. 두 번의 강화가 서로 다른 서브 능력에 적용되면 각각 1차 강화 수치가 됩니다."},
-          {"type": "facts", "items": [["골드 펫", "1차 강화(Lv.9) 수치가 상향되었습니다."], ["플래티넘 펫", "1차 강화와 2차 강화(Lv.12 · 15) 수치가 모두 상향되었습니다."], ["실버 펫", "강화가 없어 변경되지 않습니다."], ["처음 등장 수치", "서브 능력이 처음 등장할 때의 수치는 그대로입니다."], ["이미 강화한 펫", "이미 강화된 서브 능력에도 변경된 수치가 적용됩니다."]]} ] },
+          {"type": "table", "label": "재설정 1회 비용", "text": "포인트와 코인 중 하나만 사용합니다. 열린 서브 능력이 많을수록 비용이 늘어납니다.", "head": ["열린 서브 능력", "포인트", "코인"], "rows": [["1개 <span style='white-space:nowrap'>(Lv.3 ~ 5)</span>", "10P", "10,000C"], ["2개 <span style='white-space:nowrap'>(Lv.6 ~ 8)</span>", "15P", "15,000C"], ["3개 <span style='white-space:nowrap'>(Lv.9 ~ 15)</span>", "20P", "20,000C"]], "note": "비용과 별도로 플래티넘 펫 1마리가 재료로 소모됩니다."},
+          {"type": "facts", "label": "재설정할 수 있는 펫", "items": [["가능", "플래티넘 펫 Lv.3 이상. 장착 중이거나 잠근 펫도 재설정할 수 있습니다."], ["불가능", "Lv.1 · 2 플래티넘 펫, 브론즈 · 실버 · 골드 펫, 10/28 개편 전에 얻은 펫"]]},
+          {"type": "facts", "label": "재료로 쓸 수 있는 펫", "items": [["가능", "플래티넘 펫 1마리. 10/28 개편 전에 얻은 플래티넘 펫도 재료로 쓸 수 있습니다."], ["불가능", "재설정할 펫 자신, 장착 중인 펫, 잠근 펫"]]} ] },
 
-      { id: "rates", nav: "펫 뽑기 확률", title: "펫 뽑기 확률이 어떻게 바뀌었나요?", q: "이제 펫 뽑기(펫 입양)에서 플래티넘 펫을 획득할 수 있습니다.",
+      { id: "howto", nav: "재설정 방법", title: "재설정은 어떻게 하나요?", q: "펫 라인업, 펫 하우스, 훈련 화면의 재설정 버튼으로 시작합니다.",
         blocks: [
-          {"type": "table", "label": "등급별 획득 확률", "head": ["등급", "변경 전", "변경 후", "펫 종류"], "rows": [["플래티넘", "0%", "<b>5%</b>", "28종"], ["골드", "5%", "<b>10%</b>", "15종"], ["실버", "25%", "25%", "4종"], ["브론즈", "70%", "<b>60%</b>", "6종"]], "note": "코인 · 포인트 · 골드 펫 뽑기 티켓 어느 것으로 뽑아도 확률은 같고, 같은 등급의 펫은 모두 같은 확률로 나옵니다."} ] },
+          {"type": "steps", "items": [["재설정 버튼 선택", "펫 정보의 서브 능력 아래에 있는 재설정 버튼을 누릅니다.", "reset_button"], ["재료 펫 선택", "오른쪽 목록에서 재료로 쓸 플래티넘 펫 1마리를 고릅니다.", "reset_material"], ["재화 선택", "현재 능력과 재료 펫을 확인한 뒤 포인트 또는 코인을 고릅니다.", "reset_confirm"], ["결과 확인", "변경 전과 후의 서브 능력을 비교해 확인합니다."]]} ] },
 
-      { id: "newpets", nav: "신규 펫", title: "새로 추가된 펫을 소개합니다", q: "플래티넘 등급의 뱀 펫 2종, 스네이키와 스니키가 추가되었습니다.",
+      { id: "notes", nav: "유의 사항", title: "재설정하기 전에 확인하세요", q: "",
         blocks: [
-          {"type": "facts", "label": "신규 플래티넘 펫 2종", "items": [["<img src=\"img/pets/40110701.png\" alt=\"\" width=\"72\" height=\"72\" style=\"display:block;margin-bottom:4px\">스네이키", "고유 능력: <b>페이스업 이동 속도</b><span class='mx'><small>최대 Lv.15</small><strong>13.8cm/s</strong></span><span class='mx0'>Lv.1 1.2cm/s</span>"], ["<img src=\"img/pets/40110702.png\" alt=\"\" width=\"72\" height=\"72\" style=\"display:block;margin-bottom:4px\">스니키", "고유 능력: <b>퀵 점퍼 성공률</b><span class='mx'><small>최대 Lv.15</small><strong>5%</strong></span><span class='mx0'>Lv.1 0.3%</span>"]]},
-          {"type": "facts", "label": "얻는 곳", "items": [["펫 입양", "5% 확률로 나오는 플래티넘 펫 28종에 포함됩니다."], ["펫 조합", "조합 결과로 나오는 플래티넘 펫에도 포함됩니다."], ["두근두근 플래티넘 펫 박스", "신규 뱀 펫 2종의 등장 확률이 7배입니다."], ["나샤 궁극 지원팩", "뱀 펫 선택상자가 들어 있습니다."]]},
-          {"type": "table", "label": "레벨별 고유 능력 수치", "text": "스네이키는 페이스업 이동 속도, 스니키는 퀵 점퍼 성공률입니다.", "head": ["레벨", "스네이키", "스니키"], "rows": [["Lv.1", "1.2cm/s", "0.3%"], ["Lv.2", "1.8cm/s", "0.7%"], ["Lv.3", "3cm/s", "1%"], ["Lv.4", "3.6cm/s", "1.3%"], ["Lv.5", "4.8cm/s", "1.7%"], ["Lv.6", "5.4cm/s", "2%"], ["Lv.7", "6.6cm/s", "2.3%"], ["Lv.8", "7.2cm/s", "2.7%"], ["Lv.9", "8.4cm/s", "3%"], ["Lv.10", "9cm/s", "3.3%"], ["Lv.11", "10.2cm/s", "3.7%"], ["Lv.12", "10.8cm/s", "4%"], ["Lv.13", "12cm/s", "4.3%"], ["Lv.14", "12.6cm/s", "4.7%"], ["<span class='mxr'>Lv.15</span>", "<b>13.8cm/s</b>", "<b>5%</b>"]]} ] }
+          {"type": "alert", "text": "<b>재설정한 뒤에는 이전 서브 능력으로 되돌릴 수 없습니다.</b> 소모된 펫과 재화도 되돌릴 수 없습니다."},
+          {"type": "facts", "items": [["결과는 무작위", "같은 서브 능력이 다시 나올 수 있습니다."], ["강화도 함께 변경", "Lv.12 이상 펫은 강화가 붙는 서브 능력도 다시 정해집니다. 한 능력에 두 번 붙을 수도 있습니다."], ["재료 펫", "재료로 쓴 펫의 레벨과 경험치는 돌려받을 수 없습니다. 아끼는 펫은 미리 잠가 주세요."]]} ] }
     ]
   },
 
   en: {
-    site: "Pet Guide", ribbon: "Dec 23, 2026 Update", title: "Pet System Update",
-    lead: "Your pets' Sub Abilities are now stronger! Check out the improved Pet System now!",
+    site: "Pet Guide", ribbon: "Dec 30, 2026 Update", title: "Sub Ability Reroll Added",
+    lead: "Didn't get the Sub Abilities you wanted? Reroll them and keep your pet's level!",
     ended: "Ended", foot: "Thank you.",
     st: { checking: "Investigating", planned: "Fix Scheduled", fixed: "Fixed" }, dl: { found: "Reported", fixed: "Fixed on" },
     issuesLabel: "Known Issues", issuesEmpty: "There are no known issues at this time.",
@@ -59,32 +59,32 @@ window.NOTICE = {
         S: { sub: "1 slot (unlocked at Lv.3)", up: "–", how: "Appears through <b>Adoption</b> at a 25% rate (1 of 4 Silver pets), or by succeeding at a <b>Bronze pet Combination</b> (60%)." },
         B: { sub: "None", up: "–", how: "Appears through <b>Adoption</b> at a 60% rate (1 of 6 Bronze pets)." } } },
     chapters: [
-      { id: "overview", nav: "Dec. 23rd Changes", title: "What Changed in the Dec. 23rd Update", q: "Sub Abilities are stronger, and Platinum pets can now be obtained from Adoption.",
+      { id: "overview", nav: "Dec. 30th Changes", title: "What Changed in the Dec. 30th Update", q: "You can now reroll the Sub Abilities and upgrades of your Platinum pets.",
         blocks: [
-          {"type": "boost", "tag": "Sub Ability Boost", "title": "Platinum Pet 2nd Upgrade: <em>Up to 2x</em>", "text": "Values before → after the update, when the same Sub Ability is upgraded twice (<span style='white-space:nowrap'>Lv.12 · 15</span>).", "times": "{n}x", "foot": "<b>1st upgrade values are also higher</b> for Gold and Platinum pets.<br><b>Pets you have already upgraded get the new values automatically.</b>", "btn": "See All Values", "items": [["3점 슛 성공률", "3 Point Shot Success Rate"], ["중거리 슛 성공률", "Mid Range Shot Success Rate"], ["스틸 성공률", "Steal Success Rate"], ["일반 이동 속도", "Normal Moving Speed"]]},
-          {"type": "keys", "items": [["Stronger Sub Ability Upgrades", "Gold: 1st upgrade, Platinum: 1st and 2nd upgrades"], ["Platinum Pets from Adoption", "Platinum pets appear at a 5% rate"], ["Double the Gold Rate", "Gold rate in Adoption: 5% → 10%"], ["2 New Platinum Pets", "Snakey and Sneaky added"], ["Applies to Upgraded Pets Too", "New values apply automatically"]]},
-          {"type": "compare", "label": "Before and After at a Glance", "head": ["Category", "Before", "After"], "rows": [["Gold pets, 1st upgrade<br>(e.g. 3 Point Shot Success Rate)", "4%", "6%", "up"], ["Platinum pets, 1st upgrade<br>(e.g. 3 Point Shot Success Rate)", "4%", "6%", "up"], ["Platinum pets, 2nd upgrade<br>(e.g. 3 Point Shot Success Rate)", "6%", "12%", "up"], ["Platinum rate in Adoption", "0%", "5%", "up"], ["Gold rate in Adoption", "5%", "10%", "up"], ["Bronze rate in Adoption", "70%", "60%", "change"], ["Platinum pet types", "26 types", "28 types (2 new)", "up"], ["Initial Sub Ability value<br>(e.g. 3 Point Shot Success Rate)", "2%", "2%", "keep"]], "note": "See Sub Ability Boost for all Sub Ability values, and Adoption Rates for the rates by grade."} ] },
+          {"type": "keys", "items": [["Sub Ability Reroll", "All Sub Abilities and upgrades are randomly decided again"], ["Level Stays the Same", "Your pet keeps its level and EXP"], ["Platinum Pets from Lv.3", "No need to reach the max level"], ["Points or Coins", "Use whichever you prefer"], ["Clearer Upgrade Display", "See which abilities are upgraded at a glance"]]},
+          {"type": "table", "label": "What changes after a Reroll?", "head": ["Category", "After Reroll"], "rows": [["Sub Abilities", "<b>All rerolled</b>"], ["Sub Ability Upgrades (Lv.12 · 15)", "<b>All rerolled</b>"], ["Pet Level · EXP", "No change"], ["Unique Ability", "No change"], ["Equipped · Locked Status", "No change"]]},
+          {"type": "img", "label": "Reroll Result Screen", "photo": "reset_result"} ] },
 
-      { id: "subup", nav: "Sub Ability Boost", title: "How much stronger are Sub Abilities?", q: "The values gained when a Sub Ability is upgraded have been increased. Select a grade to see the values for each ability.",
+      { id: "cost", nav: "Requirements & Cost", title: "What do I need?", q: "You need 1 Platinum pet as material, plus Points or Coins.",
         blocks: [
-          {"type": "subup", "label": "Sub Ability Upgrade Values (Before → After)", "text": "The values shown are the final values after the upgrade is applied.", "head": {"name": "Sub Ability", "init": "Initial", "up1": "1st Upgrade", "up2": "2nd Upgrade", "before": "Before", "after": "After"}, "note": "The 2nd upgrade value applies when the same Sub Ability is upgraded twice. If the 2 upgrades go to different Sub Abilities, each one gets the 1st upgrade value."},
-          {"type": "facts", "items": [["Gold Pets", "The 1st upgrade (Lv.9) value has been increased."], ["Platinum Pets", "Both the 1st and 2nd upgrade (Lv.12 · 15) values have been increased."], ["Silver Pets", "No change, as Silver pets have no upgrades."], ["Initial Value", "The value when a Sub Ability first appears stays the same."], ["Already Upgraded Pets", "The new values also apply to Sub Abilities you have already upgraded."]]} ] },
+          {"type": "table", "label": "Cost per Reroll", "text": "Pay with either Points or Coins. The cost goes up with the number of unlocked Sub Abilities.", "head": ["Unlocked Sub Abilities", "Points", "Coins"], "rows": [["1 <span style='white-space:nowrap'>(Lv.3 - 5)</span>", "10P", "10,000C"], ["2 <span style='white-space:nowrap'>(Lv.6 - 8)</span>", "15P", "15,000C"], ["3 <span style='white-space:nowrap'>(Lv.9 - 15)</span>", "20P", "20,000C"]], "note": "1 Platinum pet is also used up as material."},
+          {"type": "facts", "label": "Pets You Can Reroll", "items": [["Available", "Platinum pets at Lv.3 or higher, including equipped or locked pets."], ["Not Available", "Lv.1 · 2 Platinum pets, Bronze · Silver · Gold pets, and pets obtained before the Oct. 28th renewal."]]},
+          {"type": "facts", "label": "Pets You Can Use as Material", "items": [["Available", "1 Platinum pet. Platinum pets obtained before the Oct. 28th renewal can also be used."], ["Not Available", "The pet being rerolled, equipped pets, and locked pets."]]} ] },
 
-      { id: "rates", nav: "Adoption Rates", title: "How have the Adoption rates changed?", q: "Platinum pets can now be obtained from Adoption.",
+      { id: "howto", nav: "How to Reroll", title: "How do I reroll?", q: "Start with the Reroll button in Pet Lineup, Pet House or the Training screen.",
         blocks: [
-          {"type": "table", "label": "Rates by Grade", "head": ["Grade", "Before", "After", "Pet Types"], "rows": [["Platinum", "0%", "<b>5%</b>", "28"], ["Gold", "5%", "<b>10%</b>", "15"], ["Silver", "25%", "25%", "4"], ["Bronze", "70%", "<b>60%</b>", "6"]], "note": "The rates are the same whether you use Coins, Points or Gold Pet Adoption Tickets, and all pets within the same grade have an equal chance."} ] },
+          {"type": "steps", "items": [["Select Reroll", "Press the Reroll button below the Sub Abilities in Pet Info.", "reset_button"], ["Choose a Material Pet", "Select 1 Platinum pet from the list on the right.", "reset_material"], ["Choose Points or Coins", "Check the current abilities and the material pet, then select Points or Coins.", "reset_confirm"], ["Check the Result", "Compare your Sub Abilities before and after."]]} ] },
 
-      { id: "newpets", nav: "New Pets", title: "Meet the New Pets", q: "2 new Platinum snake pets, Snakey and Sneaky, have been added.",
+      { id: "notes", nav: "Please Note", title: "Before You Reroll", q: "",
         blocks: [
-          {"type": "facts", "label": "2 New Platinum Pets", "items": [["<img src=\"img/pets/40110701.png\" alt=\"\" width=\"72\" height=\"72\" style=\"display:block;margin-bottom:4px\">Snakey", "Unique Ability: <b>Face Up Move Speed</b><span class='mx'><small>Max Lv.15</small><strong>13.8cm/s</strong></span><span class='mx0'>Lv.1 1.2cm/s</span>"], ["<img src=\"img/pets/40110702.png\" alt=\"\" width=\"72\" height=\"72\" style=\"display:block;margin-bottom:4px\">Sneaky", "Unique Ability: <b>Quick Jumper Success Rate</b><span class='mx'><small>Max Lv.15</small><strong>5%</strong></span><span class='mx0'>Lv.1 0.3%</span>"]]},
-          {"type": "facts", "label": "How to Get", "items": [["Adopt Pet", "Included in the 28 Platinum pets that appear at a 5% rate."], ["Pet Combination", "Included in the Platinum pets you can get from Combination."], ["Platinum Pet Surprise Box", "7x higher chance for the 2 new snake pets."], ["Nasha's Ultimate Support Pack", "Includes a Snake Pet Selection Box."]]},
-          {"type": "table", "label": "Unique Ability Value by Level", "text": "Snakey: Face Up Move Speed · Sneaky: Quick Jumper Success Rate", "head": ["Level", "Snakey", "Sneaky"], "rows": [["Lv.1", "1.2cm/s", "0.3%"], ["Lv.2", "1.8cm/s", "0.7%"], ["Lv.3", "3cm/s", "1%"], ["Lv.4", "3.6cm/s", "1.3%"], ["Lv.5", "4.8cm/s", "1.7%"], ["Lv.6", "5.4cm/s", "2%"], ["Lv.7", "6.6cm/s", "2.3%"], ["Lv.8", "7.2cm/s", "2.7%"], ["Lv.9", "8.4cm/s", "3%"], ["Lv.10", "9cm/s", "3.3%"], ["Lv.11", "10.2cm/s", "3.7%"], ["Lv.12", "10.8cm/s", "4%"], ["Lv.13", "12cm/s", "4.3%"], ["Lv.14", "12.6cm/s", "4.7%"], ["<span class='mxr'>Lv.15</span>", "<b>13.8cm/s</b>", "<b>5%</b>"]]} ] }
+          {"type": "alert", "text": "<b>You cannot go back to your previous Sub Abilities after a Reroll.</b> The pet and the Points or Coins used cannot be recovered either."},
+          {"type": "facts", "items": [["Random Results", "You may get the same Sub Abilities again."], ["Upgrades Change Too", "For pets at Lv.12 or higher, the Sub Abilities that receive upgrades are also decided again. The same ability can be upgraded twice."], ["Material Pets", "The level and EXP of the material pet are not returned. Please lock the pets you want to keep."]]} ] }
     ]
   },
 
   jp: {
-    site: "ペットガイド", ribbon: "2026/12/23 アップデート", title: "ペットシステム改善",
-    lead: "ペットのサブ能力がさらに強くなりました！新しくなったペットシステムを今すぐチェック！",
+    site: "ペットガイド", ribbon: "2026/12/30 アップデート", title: "サブ能力の再設定を追加",
+    lead: "欲しいサブ能力が出ませんでしたか？育てたペットのレベルはそのままで、サブ能力を付け直せるようになりました！",
     ended: "終了", foot: "ありがとうございます。",
     st: { checking: "確認中", planned: "修正予定", fixed: "修正済み" }, dl: { found: "確認日", fixed: "修正日" },
     issuesLabel: "確認されている不具合", issuesEmpty: "現在確認されている不具合はありません。",
@@ -100,26 +100,26 @@ window.NOTICE = {
         S: { sub: "1枠（Lv.3で解放）", up: "–", how: "<b>養子縁組</b>で25%の確率（シルバー4種のうち1体）で登場するほか、<b>ブロンズペットの合成</b>に成功（60%）すると入手できます。" },
         B: { sub: "なし", up: "–", how: "<b>養子縁組</b>で60%の確率（ブロンズ6種のうち1体）で登場します。" } } },
     chapters: [
-      { id: "overview", nav: "12/23の変更点", title: "12/23アップデートの変更点", q: "サブ能力がさらに強くなり、ペットガチャでもプラチナペットを獲得できるようになりました。",
+      { id: "overview", nav: "12/30の変更点", title: "12/30アップデートの変更点", q: "プラチナペットのサブ能力と強化を付け直せる再設定機能が追加されました。",
         blocks: [
-          {"type": "boost", "tag": "サブ能力を上方修正", "title": "プラチナペットの2回目の強化が<em>最大2倍</em>", "text": "アップデート前 → 後の数値です。同じサブ能力が2回（<span style='white-space:nowrap'>Lv.12・15</span>）強化された場合の数値です。", "times": "{n}倍", "foot": "ゴールドとプラチナの<b>1回目の強化数値も上昇</b>しました。<br><b>強化済みのペットにも自動で適用</b>されます。", "btn": "すべての数値を見る", "items": [["3점 슛 성공률", "3点シュートの成功率上昇"], ["중거리 슛 성공률", "ミドルシュートの成功率"], ["스틸 성공률", "スティールの成功率"], ["일반 이동 속도", "一般の移動速度"]]},
-          {"type": "keys", "items": [["サブ能力強化の数値を上方修正", "ゴールドは1回目、プラチナは1・2回目の強化数値が上昇"], ["ペットガチャでプラチナ<span style='white-space:nowrap'>獲得</span>", "5%の確率でプラチナペットが<span style='white-space:nowrap'>登場</span>"], ["ゴールドの確率が2倍", "ペットガチャのゴールド確率 5% → 10%"], ["新規プラチナペット2種", "スネイキー・スニーキーを追加"], ["強化済みのペットにも適用", "特別な操作なしで新しい数値を適用"]]},
-          {"type": "compare", "label": "変更前と変更後の比較", "head": ["区分", "変更前", "変更後"], "rows": [["ゴールドペット 1回目の強化<br>（例：3点シュートの成功率上昇）", "4%", "6%", "up"], ["プラチナペット 1回目の強化<br>（例：3点シュートの成功率上昇）", "4%", "6%", "up"], ["プラチナペット 2回目の強化<br>（例：3点シュートの成功率上昇）", "6%", "12%", "up"], ["ペットガチャのプラチナ確率", "0%", "5%", "up"], ["ペットガチャのゴールド確率", "5%", "10%", "up"], ["ペットガチャのブロンズ確率", "70%", "60%", "change"], ["プラチナペットの種類", "26種", "28種（新規2種を追加）", "up"], ["サブ能力の初期数値<br>（例：3点シュートの成功率上昇）", "2%", "2%", "keep"]], "note": "すべてのサブ能力の数値は「サブ能力の強化」、等級別の確率は「ペットガチャ確率」でご確認いただけます。"} ] },
+          {"type": "keys", "items": [["サブ能力の再設定を追加", "サブ能力と強化がすべてランダムで決め直し"], ["レベルはそのまま", "育てたレベルと経験値を維持"], ["プラチナペットLv.3から", "最大レベルでなくても利用可能"], ["ポイントまたはコイン", "好きなほうを選んで使用"], ["強化段階の表示を改善", "強化された能力がひと目で分かる"]]},
+          {"type": "table", "label": "再設定すると何が変わりますか？", "head": ["区分", "再設定後"], "rows": [["サブ能力", "<b>すべて決め直し</b>"], ["サブ能力の強化（Lv.12・15）", "<b>すべて決め直し</b>"], ["ペットのレベル・経験値", "そのまま維持"], ["固有能力", "そのまま維持"], ["装着・ロック状態", "そのまま維持"]]},
+          {"type": "img", "label": "再設定の結果画面", "photo": "reset_result"} ] },
 
-      { id: "subup", nav: "サブ能力の強化", title: "サブ能力はどれくらい強くなりましたか？", q: "サブ能力が強化されたときに上がる数値を上方修正しました。等級を選ぶと、能力ごとの数値を確認できます。",
+      { id: "cost", nav: "条件と費用", title: "何が必要ですか？", q: "素材にするプラチナペット1体と、ポイントまたはコインが必要です。",
         blocks: [
-          {"type": "subup", "label": "サブ能力強化の数値（変更前 → 変更後）", "text": "表の数値は、強化が適用された後の最終的な数値です。", "head": {"name": "サブ能力", "init": "初期", "up1": "1回目の強化", "up2": "2回目の強化", "before": "変更前", "after": "変更後"}, "note": "2回目の強化は、同じサブ能力が2回強化されたときの数値です。2回の強化が別々のサブ能力に適用された場合は、それぞれ1回目の強化の数値になります。"},
-          {"type": "facts", "items": [["ゴールドペット", "1回目の強化（Lv.9）の数値が上がりました。"], ["プラチナペット", "1回目と2回目の強化（Lv.12・15）の数値がどちらも上がりました。"], ["シルバーペット", "強化がないため、変更はありません。"], ["初期数値", "サブ能力が最初に登場するときの数値はそのままです。"], ["強化済みのペット", "すでに強化されたサブ能力にも、変更後の数値が適用されます。"]]} ] },
+          {"type": "table", "label": "再設定1回の費用", "text": "ポイントかコインのどちらかを使用します。解放済みのサブ能力が多いほど費用が増えます。", "head": ["解放済みのサブ能力", "ポイント", "コイン"], "rows": [["1個<span style='white-space:nowrap'>（Lv.3～5）</span>", "10P", "10,000C"], ["2個<span style='white-space:nowrap'>（Lv.6～8）</span>", "15P", "15,000C"], ["3個<span style='white-space:nowrap'>（Lv.9～15）</span>", "20P", "20,000C"]], "note": "費用とは別に、プラチナペット1体が素材として消費されます。"},
+          {"type": "facts", "label": "再設定できるペット", "items": [["可能", "Lv.3以上のプラチナペット。装着中やロック中のペットも再設定できます。"], ["不可", "Lv.1・2のプラチナペット、ブロンズ・シルバー・ゴールドペット、10/28のリニューアル前に入手したペット"]]},
+          {"type": "facts", "label": "素材にできるペット", "items": [["可能", "プラチナペット1体。10/28のリニューアル前に入手したプラチナペットも素材にできます。"], ["不可", "再設定するペット自身、装着中のペット、ロック中のペット"]]} ] },
 
-      { id: "rates", nav: "ペットガチャ確率", title: "ペットガチャの確率はどう変わりましたか？", q: "ペットガチャ（ペット養子縁組）でプラチナペットを獲得できるようになりました。",
+      { id: "howto", nav: "再設定の方法", title: "再設定はどうやって行いますか？", q: "ペットラインアップ、ペットハウス、訓練画面の再設定ボタンから始めます。",
         blocks: [
-          {"type": "table", "label": "等級別の獲得確率", "head": ["等級", "変更前", "変更後", "ペットの種類"], "rows": [["プラチナ", "0%", "<b>5%</b>", "28種"], ["ゴールド", "5%", "<b>10%</b>", "15種"], ["シルバー", "25%", "25%", "4種"], ["ブロンズ", "70%", "<b>60%</b>", "6種"]], "note": "コイン・ポイント・ゴールドペット養子縁組チケットのどれで引いても確率は同じで、同じ等級のペットはすべて同じ確率で登場します。"} ] },
+          {"type": "steps", "items": [["再設定ボタンを選択", "ペット情報のサブ能力の下にある再設定ボタンを押します。", "reset_button"], ["素材ペットを選択", "右側のリストから素材にするプラチナペットを1体選びます。", "reset_material"], ["ポイントかコインを選択", "現在の能力と素材ペットを確認し、ポイントまたはコインを選びます。", "reset_confirm"], ["結果を確認", "変更前と変更後のサブ能力を見比べて確認します。"]]} ] },
 
-      { id: "newpets", nav: "新規ペット", title: "新しく追加されたペットをご紹介", q: "プラチナ等級のヘビペット2種、スネイキーとスニーキーが追加されました。",
+      { id: "notes", nav: "注意事項", title: "再設定の前にご確認ください", q: "",
         blocks: [
-          {"type": "facts", "label": "新規プラチナペット2種", "items": [["<img src=\"img/pets/40110701.png\" alt=\"\" width=\"72\" height=\"72\" style=\"display:block;margin-bottom:4px\">スネイキー", "固有能力：<b>フェイスアップの移動速度</b><span class='mx'><small>最大 Lv.15</small><strong>13.8cm/s</strong></span><span class='mx0'>Lv.1 1.2cm/s</span>"], ["<img src=\"img/pets/40110702.png\" alt=\"\" width=\"72\" height=\"72\" style=\"display:block;margin-bottom:4px\">スニーキー", "固有能力：<b>クィックジャンパーの成功率</b><span class='mx'><small>最大 Lv.15</small><strong>5%</strong></span><span class='mx0'>Lv.1 0.3%</span>"]]},
-          {"type": "facts", "label": "入手方法", "items": [["ペット養子縁組", "5%の確率で登場するプラチナペット28種に含まれます。"], ["ペット合成", "合成の結果として登場するプラチナペットにも含まれます。"], ["ドキドキプラチナペットボックス", "新ヘビペット2種の出現確率が7倍です。"], ["ナシャ究極サポートパック", "ヘビペット選択ボックスが入っています。"]]},
-          {"type": "table", "label": "レベル別の固有能力の数値", "text": "スネイキーはフェイスアップの移動速度、スニーキーはクィックジャンパーの成功率です。", "head": ["レベル", "スネイキー", "スニーキー"], "rows": [["Lv.1", "1.2cm/s", "0.3%"], ["Lv.2", "1.8cm/s", "0.7%"], ["Lv.3", "3cm/s", "1%"], ["Lv.4", "3.6cm/s", "1.3%"], ["Lv.5", "4.8cm/s", "1.7%"], ["Lv.6", "5.4cm/s", "2%"], ["Lv.7", "6.6cm/s", "2.3%"], ["Lv.8", "7.2cm/s", "2.7%"], ["Lv.9", "8.4cm/s", "3%"], ["Lv.10", "9cm/s", "3.3%"], ["Lv.11", "10.2cm/s", "3.7%"], ["Lv.12", "10.8cm/s", "4%"], ["Lv.13", "12cm/s", "4.3%"], ["Lv.14", "12.6cm/s", "4.7%"], ["<span class='mxr'>Lv.15</span>", "<b>13.8cm/s</b>", "<b>5%</b>"]]} ] }
+          {"type": "alert", "text": "<b>再設定後は、以前のサブ能力に戻すことはできません。</b>消費したペットとポイント・コインも元に戻せません。"},
+          {"type": "facts", "items": [["結果はランダム", "同じサブ能力がもう一度出ることもあります。"], ["強化も一緒に変更", "Lv.12以上のペットは、強化が付くサブ能力も決め直されます。同じ能力に2回付くこともあります。"], ["素材ペット", "素材にしたペットのレベルと経験値は戻りません。大切なペットは事前にロックしてください。"]]} ] }
     ]
   }
 };
